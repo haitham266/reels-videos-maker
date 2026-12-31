@@ -15,7 +15,9 @@ mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 
 vec4 blurred(vec2 uv, float r) {
     // Golden-angle disc over a matching mip level: smooth at any radius for a fixed cost.
-    if (r < .0006) return texture(uMedia, uv);
+    // Sampled before the branch: mip selection is undefined inside it and drew a thin line where the blur begins.
+    vec4 sharp = texture(uMedia, uv);
+    if (r < .0006) return sharp;
     vec2 ts = vec2(textureSize(uMedia, 0));
     float lod = max(0., log2(r * ts.y * .42));
     vec4 s = vec4(0.);
@@ -137,6 +139,7 @@ void main() {
         c = tex.a > .01 ? tex.rgb / tex.a : tex.rgb; // uploaded premultiplied
     }
 
+    vec2 gx = dFdx(m), gy = dFdy(m);
     // ---- light on the piece: it multiplies what is there, so the metal and stone keep their own colour ----
     float l = luma(c);
     float avg = luma(textureLod(uMedia, clamp(m, 0., 1.), log2(float(textureSize(uMedia, 0).y) * .035)).rgb);
@@ -166,7 +169,7 @@ void main() {
         float w = smoothstep(.10, .38, l - avg) * smoothstep(.55, .9, l);
         if (w > 0.) {
             vec2 e = vec2(cos(uTime * .8 + m.x * 30.), sin(uTime * .8 + m.y * 30.)) * .0032;
-            vec3 f = vec3(texture(uMedia, m + e).r, c.g, texture(uMedia, m - e).b);
+            vec3 f = vec3(textureGrad(uMedia, m + e, gx, gy).r, c.g, textureGrad(uMedia, m - e, gx, gy).b);
             float tw = .5 + .5 * sin(uTime * 3. + 40. * hash(floor(m * 90.)));
             c = mix(c, f * 1.06, w * tw * min(1., uFx[DIAMOND_FIRE]));
         }

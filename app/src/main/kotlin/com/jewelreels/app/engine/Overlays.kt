@@ -50,7 +50,9 @@ object Overlays {
         TextStyle.BRAND -> runCatching { Color.parseColor(brand) }.getOrDefault(0xFFD9B777.toInt()).let { intArrayOf(it, it) }
     }
 
-    fun text(ctx: Context, t: TextLayer, w: Int, h: Int, brand: String): TextImage {
+    fun text(ctx: Context, layer: TextLayer, w: Int, h: Int, brand: String): TextImage {
+        // Reem Kufi's own space is so narrow that neighbouring Arabic words read as one.
+        val t = if (layer.font == FontKey.REEM_KUFI) layer.copy(text = layer.text.replace(" ", "  ")) else layer
         val px = t.size * min(w, h) * 1.12f
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { typeface = face(ctx, t.font, t.text); textSize = px }
         val maxW = (w * .88f).toInt()
