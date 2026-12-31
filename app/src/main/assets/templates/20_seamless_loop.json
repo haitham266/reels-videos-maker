@@ -1,0 +1,65 @@
+{
+ "formatVersion": 1,
+ "id": "seamless_loop",
+ "name": "الحلقة المستمرة",
+ "nameEn": "Seamless Loop",
+ "description": "ينتهي حيث بدأ فيعاد تشغيله دون ملاحظة القطع",
+ "descriptionEn": "Ends where it began, so replays are invisible",
+ "categories": [
+  "loop",
+  "single",
+  "silent",
+  "calm",
+  "ring",
+  "diamond"
+ ],
+ "durationMs": 8000,
+ "look": "CINEMATIC_JEWELRY",
+ "light": "#FFE2AC",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {
+  "VIGNETTE": 0.4,
+  "BLOOM": 0.2
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 8,
+   "motion": {
+    "type": "LOOP",
+    "intensity": 1.0,
+    "easing": "LINEAR"
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GLINT": 0.5,
+    "RIM_LIGHT": 0.3,
+    "METAL_SHINE": 0.3
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{brand}",
+   "from": 0,
+   "to": 1,
+   "y": 0.9,
+   "size": 0.034,
+   "anim": "NONE",
+   "style": "PEARL",
+   "x": 0.5,
+   "shine": false
+  }
+ ],
+ "logoAnim": "FADE",
+ "minMedia": 1,
+ "maxMedia": 1,
+ "loop": true
+}

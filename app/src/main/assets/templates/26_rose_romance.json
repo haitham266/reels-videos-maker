@@ -1,0 +1,163 @@
+{
+ "formatVersion": 1,
+ "id": "rose_romance",
+ "name": "رومانسية وردية",
+ "nameEn": "Rose Romance",
+ "description": "حرير وردي وتركيز متنقل بين المقدمة والعمق",
+ "descriptionEn": "Rose silk and focus shifting between planes",
+ "categories": [
+  "rose_gold",
+  "romantic",
+  "gift",
+  "ring",
+  "women",
+  "calm"
+ ],
+ "durationMs": 13000,
+ "look": "ROSE_GOLD",
+ "light": "#FFD6C6",
+ "bg": {
+  "pattern": "SILK",
+  "c1": "#8A5F58",
+  "c2": "#F3D9D0"
+ },
+ "fx": {
+  "SOFT_GLOW": 0.35
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.8,
+   "motion": {
+    "type": "FOCUS_PULL",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "SATIN_WAVES": 0.5
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.2,
+   "motion": {
+    "type": "ORBIT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MORPH",
+    "ms": 1000
+   },
+   "fx": {
+    "METAL_SHINE": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.2,
+   "motion": {
+    "type": "RACK_FOCUS",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 900
+   },
+   "fx": {
+    "SATIN_WAVES": 0.4,
+    "GLINT": 0.3
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.2,
+   "motion": {
+    "type": "SLIDE",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 900
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.5
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.1,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 900
+   },
+   "fx": {
+    "BOKEH": 0.4
+   },
+   "bg": {
+    "pattern": "SILK",
+    "c1": "#8A5F58",
+    "c2": "#F3D9D0"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.08,
+   "to": 0.5,
+   "y": 0.82,
+   "size": 0.06,
+   "anim": "WORDS",
+   "style": "PEARL",
+   "x": 0.5,
+   "font": "AREF_RUQAA"
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "WRITE",
+ "minMedia": 1,
+ "maxMedia": 7,
+ "loop": false
+}

@@ -1,0 +1,158 @@
+{
+ "formatVersion": 1,
+ "id": "before_after",
+ "name": "قبل وبعد",
+ "nameEn": "Before & After",
+ "description": "مقارنة مباشرة بين صورتين بخط مسح واحد",
+ "descriptionEn": "A direct comparison of two shots with one wipe",
+ "categories": [
+  "before_after",
+  "compare",
+  "detail",
+  "store"
+ ],
+ "durationMs": 9000,
+ "look": "NATURAL_PRODUCT",
+ "light": "#FFFFFF",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {},
+ "scenes": [
+  {
+   "slot": "MEDIA",
+   "weight": 2.6,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 0.5
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.6,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SWIPE",
+    "ms": 1300
+   },
+   "fx": {
+    "GLINT": 0.4
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 2,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CUT",
+    "ms": 0
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 700
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#050505",
+    "c2": "#1E1A15"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "قبل",
+   "from": 0.04,
+   "to": 0.3,
+   "y": 0.12,
+   "size": 0.06,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "بعد",
+   "from": 0.42,
+   "to": 0.7,
+   "y": 0.12,
+   "size": 0.06,
+   "anim": "FADE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{tagline}",
+   "from": 0.74,
+   "to": 1,
+   "y": 0.82,
+   "size": 0.05,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 2,
+ "maxMedia": 2,
+ "loop": false
+}

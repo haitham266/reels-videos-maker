@@ -1,0 +1,164 @@
+{
+ "formatVersion": 1,
+ "id": "clean_white",
+ "name": "الأبيض النقي",
+ "nameEn": "Clean White",
+ "description": "عرض منتج واضح على خلفية بيضاء بحركات قصيرة دقيقة",
+ "descriptionEn": "Clear product view on white with short, precise moves",
+ "categories": [
+  "white",
+  "store",
+  "diamond",
+  "white_gold",
+  "single",
+  "new"
+ ],
+ "durationMs": 12000,
+ "look": "PEARL_WHITE",
+ "light": "#FFFFFF",
+ "bg": {
+  "pattern": "STAGE",
+  "c1": "#D9D4CC",
+  "c2": "#FFFFFF"
+ },
+ "fx": {},
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.4,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 0.8
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.8
+   },
+   "fit": "CARD"
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.9,
+   "motion": {
+    "type": "PARALLAX",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 500
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.9,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 500
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.8
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "bg": {
+    "pattern": "STAGE",
+    "c1": "#D9D4CC",
+    "c2": "#FFFFFF"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{product}",
+   "from": 0.03,
+   "to": 0.3,
+   "y": 0.86,
+   "size": 0.048,
+   "anim": "RISE",
+   "style": "BLACK",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{karat}",
+   "from": 0.34,
+   "to": 0.62,
+   "y": 0.86,
+   "size": 0.044,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{price}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.86,
+   "size": 0.06,
+   "anim": "SCALE",
+   "style": "BLACK",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 10,
+ "loop": false
+}

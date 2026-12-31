@@ -1,0 +1,175 @@
+{
+ "formatVersion": 1,
+ "id": "yemeni_heritage",
+ "name": "أصالة يمنية",
+ "nameEn": "Yemeni Heritage",
+ "description": "حبيبات فيلم وحركة بطيئة على النقش اليدوي بخط الرقعة",
+ "descriptionEn": "Film grain and slow moves over hand engraving",
+ "categories": [
+  "yemeni",
+  "heritage",
+  "bridal",
+  "set",
+  "necklace",
+  "calm",
+  "gold"
+ ],
+ "durationMs": 16000,
+ "look": "CINEMATIC_JEWELRY",
+ "light": "#FFCF8C",
+ "bg": {
+  "pattern": "SAND",
+  "c1": "#8A6A3C",
+  "c2": "#E6CB94"
+ },
+ "fx": {
+  "GRAIN": 0.5,
+  "VIGNETTE": 0.45
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 3,
+   "motion": {
+    "type": "TILT_UP",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.4
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.6,
+   "motion": {
+    "type": "TRACK",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 900
+   },
+   "fx": {
+    "TILT_SHIFT": 0.5,
+    "METAL_SHINE": 0.4
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "PAN_LEFT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 1100
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.35
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "ZOOM_OUT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 900
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.4
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.4,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 1100
+   },
+   "fx": {
+    "VIGNETTE": 0.5
+   },
+   "bg": {
+    "pattern": "SAND",
+    "c1": "#8A6A3C",
+    "c2": "#E6CB94"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.04,
+   "to": 0.36,
+   "y": 0.82,
+   "size": 0.066,
+   "anim": "WRITE",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "AREF_RUQAA"
+  },
+  {
+   "text": "{product}",
+   "from": 0.55,
+   "to": 0.95,
+   "y": 0.86,
+   "size": 0.044,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "WRITE",
+ "minMedia": 1,
+ "maxMedia": 7,
+ "loop": false
+}

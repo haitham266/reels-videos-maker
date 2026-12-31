@@ -1,0 +1,179 @@
+{
+ "formatVersion": 1,
+ "id": "diamond_fire",
+ "name": "نار الألماس",
+ "nameEn": "Diamond Fire",
+ "description": "ماكرو بارد مع تحلل ضوئي على الأحجار وغبار ألماس",
+ "descriptionEn": "Cool macro, dispersion on the stones and diamond dust",
+ "categories": [
+  "diamond",
+  "white_gold",
+  "macro",
+  "detail",
+  "ring",
+  "bridal",
+  "cinematic"
+ ],
+ "durationMs": 13000,
+ "look": "PURE_DIAMOND",
+ "light": "#EAF4FF",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#060A1A",
+  "c2": "#24305E"
+ },
+ "fx": {
+  "VIGNETTE": 0.4,
+  "DIAMOND_DUST": 0.35,
+  "BLOOM": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.2,
+   "motion": {
+    "type": "FOCUS_PULL",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "DIAMOND_FIRE": 0.8,
+    "GLINT": 0.6
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.0,
+   "motion": {
+    "type": "DETAIL_ZOOM",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CRYSTAL",
+    "ms": 700
+   },
+   "fx": {
+    "DIAMOND_FIRE": 1.0,
+    "GLINT": 0.8,
+    "TILT_SHIFT": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.0,
+   "motion": {
+    "type": "ORBIT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DIAMOND_SPARK",
+    "ms": 900
+   },
+   "fx": {
+    "DIAMOND_FIRE": 0.7,
+    "RIM_LIGHT": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "SAME",
+   "weight": 1.8,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 500
+   },
+   "fx": {
+    "DIAMOND_FIRE": 0.9,
+    "GLINT": 0.7
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DIAMOND_SPARK",
+    "ms": 900
+   },
+   "fx": {
+    "DIAMOND_DUST": 0.7,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#060A1A",
+    "c2": "#24305E"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{stone}",
+   "from": 0.3,
+   "to": 0.6,
+   "y": 0.8,
+   "size": 0.048,
+   "anim": "BLUR_IN",
+   "style": "SILVER",
+   "x": 0.5
+  },
+  {
+   "text": "{tagline}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.78,
+   "size": 0.054,
+   "anim": "WORDS",
+   "style": "SILVER",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "DIAMOND_PARTICLES",
+ "minMedia": 1,
+ "maxMedia": 6,
+ "loop": false
+}

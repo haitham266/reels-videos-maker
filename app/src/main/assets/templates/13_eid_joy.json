@@ -1,0 +1,185 @@
+{
+ "formatVersion": 1,
+ "id": "eid_joy",
+ "name": "فرحة العيد",
+ "nameEn": "Eid Joy",
+ "description": "ليل وغبار ذهبي وعدسات ضوء بروح العيد",
+ "descriptionEn": "Night, gold dust and soft flares for Eid",
+ "categories": [
+  "eid",
+  "gift",
+  "gold",
+  "women",
+  "kids",
+  "new"
+ ],
+ "durationMs": 13000,
+ "look": "ROYAL_GOLD",
+ "light": "#FFD98E",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#060A1A",
+  "c2": "#24305E"
+ },
+ "fx": {
+  "GOLD_DUST": 0.55,
+  "VIGNETTE": 0.35
+ },
+ "scenes": [
+  {
+   "slot": "BLANK",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GOLD_DUST": 1.0,
+    "BOKEH": 0.8,
+    "LENS_FLARE": 0.5
+   }
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.4,
+   "motion": {
+    "type": "DEPTH",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 1100
+   },
+   "fx": {
+    "GLINT": 0.4
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.9,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CIRCLE_REVEAL",
+    "ms": 800
+   },
+   "fx": {
+    "BOKEH": 0.4
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.9,
+   "motion": {
+    "type": "PAN_RIGHT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 900
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.1,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 1000
+   },
+   "fx": {
+    "GOLD_DUST": 0.8,
+    "LENS_FLARE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#060A1A",
+    "c2": "#24305E"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "عيدكم مبارك",
+   "from": 0,
+   "to": 0.15,
+   "y": 0.46,
+   "size": 0.1,
+   "anim": "WRITE",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "AREF_RUQAA"
+  },
+  {
+   "text": "{tagline}",
+   "from": 0.26,
+   "to": 0.7,
+   "y": 0.82,
+   "size": 0.052,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{offer}",
+   "from": 0.74,
+   "to": 1,
+   "y": 0.82,
+   "size": 0.056,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "DIAMOND_PARTICLES",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}

@@ -1,0 +1,146 @@
+{
+ "formatVersion": 1,
+ "id": "silk_editorial",
+ "name": "حرير أسود",
+ "nameEn": "Black Silk",
+ "description": "لقطات طويلة صامتة وطيات حرير وضوء يمر ببطء",
+ "descriptionEn": "Long silent shots, silk folds and slow light",
+ "categories": [
+  "black",
+  "calm",
+  "silent",
+  "magazine",
+  "necklace",
+  "set",
+  "women"
+ ],
+ "durationMs": 17000,
+ "look": "LUXURY_EDITORIAL",
+ "light": "#FFE8C8",
+ "bg": {
+  "pattern": "SILK",
+  "c1": "#0A0909",
+  "c2": "#4A423A"
+ },
+ "fx": {
+  "GRAIN": 0.2,
+  "VIGNETTE": 0.35
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 3.8,
+   "motion": {
+    "type": "DEPTH",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.5
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 3.2,
+   "motion": {
+    "type": "PULL_BACK",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 1500
+   },
+   "fx": {
+    "SATIN_WAVES": 0.5
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 3.2,
+   "motion": {
+    "type": "PAN_LEFT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1500
+   },
+   "fx": {
+    "RIM_LIGHT": 0.4
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.6,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1300
+   },
+   "bg": {
+    "pattern": "SILK",
+    "c1": "#0A0909",
+    "c2": "#4A423A"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.2,
+   "to": 0.62,
+   "y": 0.84,
+   "size": 0.046,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "font": "AMIRI"
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 6,
+ "loop": false
+}

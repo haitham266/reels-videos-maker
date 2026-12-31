@@ -1,0 +1,171 @@
+{
+ "formatVersion": 1,
+ "id": "new_arrival",
+ "name": "وصل حديثاً",
+ "nameEn": "Just Arrived",
+ "description": "تقديم مجموعة جديدة: لقطات سريعة ثم توقف على القطعة الأهم",
+ "descriptionEn": "Fast teasers, then a hold on the key piece",
+ "categories": [
+  "new",
+  "launch",
+  "multi",
+  "store",
+  "fast",
+  "women"
+ ],
+ "durationMs": 12000,
+ "look": "SOFT_CHAMPAGNE",
+ "light": "#FFE8C0",
+ "bg": {
+  "pattern": "SILK",
+  "c1": "#8F7A5C",
+  "c2": "#F2E4CC"
+ },
+ "fx": {
+  "VIGNETTE": 0.2
+ },
+ "scenes": [
+  {
+   "slot": "MEDIA",
+   "weight": 0.8,
+   "motion": {
+    "type": "WHIP_PAN",
+    "intensity": 0.9
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 0.8,
+   "motion": {
+    "type": "WHIP_PAN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "WHIP_PAN",
+    "ms": 260
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 0.8,
+   "motion": {
+    "type": "PAN_RIGHT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SLIDE",
+    "ms": 300
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 3.2,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SEAMLESS_ZOOM",
+    "ms": 500
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6,
+    "GLINT": 0.5
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 1.9,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 600
+   },
+   "bg": {
+    "pattern": "SILK",
+    "c1": "#8F7A5C",
+    "c2": "#F2E4CC"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "وصل حديثاً",
+   "from": 0.02,
+   "to": 0.34,
+   "y": 0.16,
+   "size": 0.08,
+   "anim": "DROP",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "REEM_KUFI"
+  },
+  {
+   "text": "{collection}",
+   "from": 0.02,
+   "to": 0.34,
+   "y": 0.24,
+   "size": 0.046,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{product}",
+   "from": 0.62,
+   "to": 1,
+   "y": 0.82,
+   "size": 0.056,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 3,
+ "maxMedia": 14,
+ "loop": false
+}

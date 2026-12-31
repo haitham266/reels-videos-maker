@@ -1,0 +1,157 @@
+{
+ "formatVersion": 1,
+ "id": "golden_sands",
+ "name": "رمال ذهبية",
+ "nameEn": "Golden Sands",
+ "description": "ضوء شمس منخفض وظلال تعبر فوق الذهب",
+ "descriptionEn": "Low sun and shadows crossing the gold",
+ "categories": [
+  "gold",
+  "gulf",
+  "heritage",
+  "bracelet",
+  "necklace",
+  "white"
+ ],
+ "durationMs": 13000,
+ "look": "ROYAL_GOLD",
+ "light": "#FFD08A",
+ "bg": {
+  "pattern": "SAND",
+  "c1": "#8A6A3C",
+  "c2": "#E6CB94"
+ },
+ "fx": {
+  "LIGHT_LEAK": 0.45
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.6,
+   "motion": {
+    "type": "PAN_RIGHT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.1,
+   "motion": {
+    "type": "ZOOM_OUT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 900
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.4
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.1,
+   "motion": {
+    "type": "CIRCULAR",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GOLD_DUST",
+    "ms": 1000
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.7
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 900
+   },
+   "fx": {
+    "LIGHT_LEAK": 0.3
+   },
+   "bg": {
+    "pattern": "SAND",
+    "c1": "#8A6A3C",
+    "c2": "#E6CB94"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.08,
+   "to": 0.58,
+   "y": 0.84,
+   "size": 0.056,
+   "anim": "WRITE",
+   "style": "PEARL",
+   "x": 0.5,
+   "font": "AMIRI_BOLD"
+  },
+  {
+   "text": "{karat}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.84,
+   "size": 0.05,
+   "anim": "RISE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}

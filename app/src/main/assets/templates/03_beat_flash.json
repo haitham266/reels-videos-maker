@@ -1,0 +1,185 @@
+{
+ "formatVersion": 1,
+ "id": "beat_flash",
+ "name": "نبض الذهب",
+ "nameEn": "Gold Pulse",
+ "description": "قصّات سريعة على الإيقاع مع ومضات قصيرة ودفعات كاميرا",
+ "descriptionEn": "Rapid cuts on the beat, short flashes and camera hits",
+ "categories": [
+  "fast",
+  "music",
+  "multi",
+  "gold",
+  "women",
+  "new",
+  "bracelet"
+ ],
+ "durationMs": 10000,
+ "look": "ROYAL_GOLD",
+ "light": "#FFE0A0",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {
+  "BLOOM": 0.3,
+  "VIGNETTE": 0.25
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 0.9,
+   "motion": {
+    "type": "DYNAMIC",
+    "intensity": 1.2
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GLINT": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 0.55,
+   "motion": {
+    "type": "SPEED_RAMP",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "WHITE_FLASH",
+    "ms": 160
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 0.55,
+   "motion": {
+    "type": "DYNAMIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CUT",
+    "ms": 0
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.7
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 0.8,
+   "motion": {
+    "type": "WHIP_PAN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "WHIP_PAN",
+    "ms": 260
+   },
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 1.2,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SEAMLESS_ZOOM",
+    "ms": 320
+   },
+   "fx": {
+    "GLINT": 0.7
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 1.5,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "WHITE_FLASH",
+    "ms": 220
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#050505",
+    "c2": "#1E1A15"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.05,
+   "to": 0.45,
+   "y": 0.2,
+   "size": 0.07,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{price}",
+   "from": 0.6,
+   "to": 1,
+   "y": 0.8,
+   "size": 0.07,
+   "anim": "DROP",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "LIGHT_REFLECTION",
+ "minMedia": 3,
+ "maxMedia": 16,
+ "loop": false
+}

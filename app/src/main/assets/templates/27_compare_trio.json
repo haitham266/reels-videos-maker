@@ -1,0 +1,156 @@
+{
+ "formatVersion": 1,
+ "id": "compare_trio",
+ "name": "أيّها تختارين؟",
+ "nameEn": "Which One?",
+ "description": "مقارنة أنيقة بين عدة تصاميم بترتيب متوازن",
+ "descriptionEn": "An even-handed look at several designs",
+ "categories": [
+  "compare",
+  "multi",
+  "store",
+  "new",
+  "earring",
+  "ring"
+ ],
+ "durationMs": 13000,
+ "look": "NATURAL_PRODUCT",
+ "light": "#FFF0D4",
+ "bg": {
+  "pattern": "MARBLE",
+  "c1": "#F3F0EC",
+  "c2": "#A9A39B"
+ },
+ "fx": {},
+ "scenes": [
+  {
+   "slot": "MEDIA",
+   "weight": 1.8,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 0.6
+   },
+   "transition": {
+    "type": "DIAMOND_REVEAL",
+    "ms": 650
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.6
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.8,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 0.6
+   },
+   "transition": {
+    "type": "DIAMOND_REVEAL",
+    "ms": 650
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.6
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 1.6,
+   "motion": {
+    "type": "PULL_BACK",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CRYSTAL",
+    "ms": 700
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 700
+   },
+   "bg": {
+    "pattern": "MARBLE",
+    "c1": "#F3F0EC",
+    "c2": "#A9A39B"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "أيّها تختارين؟",
+   "from": 0.0,
+   "to": 0.7,
+   "y": 0.1,
+   "size": 0.062,
+   "anim": "WORDS",
+   "style": "BLACK",
+   "x": 0.5,
+   "font": "REEM_KUFI",
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.72,
+   "to": 1,
+   "y": 0.88,
+   "size": 0.042,
+   "anim": "RISE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 2,
+ "maxMedia": 8,
+ "loop": false
+}

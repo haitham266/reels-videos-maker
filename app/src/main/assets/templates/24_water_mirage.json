@@ -1,0 +1,145 @@
+{
+ "formatVersion": 1,
+ "id": "water_mirage",
+ "name": "انعكاس الماء",
+ "nameEn": "Water Mirage",
+ "description": "تموّج مائي وضوء كاوستيك حول القطعة",
+ "descriptionEn": "Water ripple and caustic light around the piece",
+ "categories": [
+  "pearl",
+  "gemstone",
+  "calm",
+  "necklace",
+  "earring",
+  "women"
+ ],
+ "durationMs": 14000,
+ "look": "PURE_DIAMOND",
+ "light": "#D8F1F5",
+ "bg": {
+  "pattern": "WATER",
+  "c1": "#071A22",
+  "c2": "#5FA6B5"
+ },
+ "fx": {
+  "VIGNETTE": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.8,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "CAUSTICS": 0.7,
+    "WATER_RIPPLE": 0.5
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.3,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIQUID",
+    "ms": 1200
+   },
+   "fx": {
+    "CAUSTICS": 0.4
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.3,
+   "motion": {
+    "type": "DEPTH",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIQUID",
+    "ms": 1200
+   },
+   "fx": {
+    "WATER_RIPPLE": 0.7,
+    "CAUSTICS": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIQUID",
+    "ms": 1100
+   },
+   "bg": {
+    "pattern": "WATER",
+    "c1": "#071A22",
+    "c2": "#5FA6B5"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.1,
+   "to": 0.6,
+   "y": 0.82,
+   "size": 0.054,
+   "anim": "BLUR_IN",
+   "style": "SILVER",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 7,
+ "loop": false
+}

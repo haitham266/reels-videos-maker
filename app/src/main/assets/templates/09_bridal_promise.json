@@ -1,0 +1,172 @@
+{
+ "formatVersion": 1,
+ "id": "bridal_promise",
+ "name": "وعد العروس",
+ "nameEn": "Bridal Promise",
+ "description": "إيقاع رومانسي مع بوكيه وتسريبات ضوء دافئة",
+ "descriptionEn": "Romantic pacing with bokeh and warm light leaks",
+ "categories": [
+  "bridal",
+  "romantic",
+  "ring",
+  "diamond",
+  "women",
+  "calm"
+ ],
+ "durationMs": 16000,
+ "look": "SOFT_CHAMPAGNE",
+ "light": "#FFE9CC",
+ "bg": {
+  "pattern": "SILK",
+  "c1": "#8A5F58",
+  "c2": "#F3D9D0"
+ },
+ "fx": {
+  "SOFT_GLOW": 0.45,
+  "BOKEH": 0.5
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.8,
+   "motion": {
+    "type": "RACK_FOCUS",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "LIGHT_LEAK": 0.4
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "SLIDE",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 1000
+   },
+   "fx": {
+    "GLINT": 0.35
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "CIRCULAR",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CIRCLE_REVEAL",
+    "ms": 1100
+   },
+   "fx": {
+    "LIGHT_LEAK": 0.35
+   },
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.2,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1000
+   },
+   "fx": {
+    "GLINT": 0.5
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2.4,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1100
+   },
+   "fx": {
+    "BOKEH": 0.4
+   },
+   "bg": {
+    "pattern": "SILK",
+    "c1": "#8A5F58",
+    "c2": "#F3D9D0"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.08,
+   "to": 0.42,
+   "y": 0.78,
+   "size": 0.062,
+   "anim": "WORDS",
+   "style": "PEARL",
+   "x": 0.5,
+   "font": "AREF_RUQAA"
+  },
+  {
+   "text": "{product}",
+   "from": 0.62,
+   "to": 0.98,
+   "y": 0.8,
+   "size": 0.044,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "WRITE",
+ "minMedia": 2,
+ "maxMedia": 8,
+ "loop": false
+}

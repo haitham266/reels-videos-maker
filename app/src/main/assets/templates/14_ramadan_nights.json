@@ -1,0 +1,175 @@
+{
+ "formatVersion": 1,
+ "id": "ramadan_nights",
+ "name": "ليالي رمضان",
+ "nameEn": "Ramadan Nights",
+ "description": "أشعة ضوء هادئة وظلال متحركة كضوء الفوانيس",
+ "descriptionEn": "Quiet rays and moving shadows, like lantern light",
+ "categories": [
+  "ramadan",
+  "calm",
+  "gift",
+  "gold",
+  "heritage"
+ ],
+ "durationMs": 15000,
+ "look": "CINEMATIC_JEWELRY",
+ "light": "#FFC97A",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#03130D",
+  "c2": "#0F4632"
+ },
+ "fx": {
+  "LIGHT_RAYS": 0.6,
+  "GOLD_DUST": 0.25,
+  "VIGNETTE": 0.4
+ },
+ "scenes": [
+  {
+   "slot": "BLANK",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "LIGHT_RAYS": 1.0,
+    "GOLD_DUST": 0.6
+   }
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.8,
+   "motion": {
+    "type": "TILT_DOWN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 1200
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "PARALLAX",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1200
+   },
+   "fx": {
+    "SHADOW_MOTION": 0.5,
+    "METAL_SHINE": 0.3
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "TILT_UP",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLACKOUT",
+    "ms": 900
+   },
+   "fx": {
+    "RIM_LIGHT": 0.4
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.3,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 1100
+   },
+   "fx": {
+    "LIGHT_RAYS": 0.7,
+    "GOLD_DUST": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#03130D",
+    "c2": "#0F4632"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "رمضان كريم",
+   "from": 0,
+   "to": 0.15,
+   "y": 0.46,
+   "size": 0.1,
+   "anim": "BLUR_IN",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "AMIRI_BOLD"
+  },
+  {
+   "text": "{tagline}",
+   "from": 0.3,
+   "to": 0.78,
+   "y": 0.82,
+   "size": 0.05,
+   "anim": "WORDS",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "FROM_DARK",
+ "minMedia": 1,
+ "maxMedia": 7,
+ "loop": false
+}

@@ -1,0 +1,181 @@
+{
+ "formatVersion": 1,
+ "id": "royal_ring_ad",
+ "name": "الإعلان الملكي",
+ "nameEn": "Royal Ad",
+ "description": "ظهور من الظلام ثم ماكرو على الحجر ومرور ضوء على الذهب",
+ "descriptionEn": "Out of the dark, macro on the stone, light over the gold",
+ "categories": [
+  "single",
+  "royal",
+  "ring",
+  "diamond",
+  "gold",
+  "cinematic",
+  "calm",
+  "black"
+ ],
+ "durationMs": 15000,
+ "look": "ROYAL_GOLD",
+ "light": "#FFD48A",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {
+  "VIGNETTE": 0.45,
+  "BLOOM": 0.25
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2,
+   "motion": {
+    "type": "REVEAL",
+    "intensity": 0.8
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GOLD_DUST": 0.25
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 3,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 900
+   },
+   "fx": {
+    "RIM_LIGHT": 0.4
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 3,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLUR",
+    "ms": 700
+   },
+   "fx": {
+    "GLINT": 0.55,
+    "DIAMOND_FIRE": 0.4,
+    "TILT_SHIFT": 0.6
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 3,
+   "motion": {
+    "type": "ORBIT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 900
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.8,
+    "METAL_SHINE": 0.35
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2,
+   "motion": {
+    "type": "DEPTH",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 800
+   },
+   "fx": {
+    "FOCUS_BLUR": 0.6,
+    "GOLD_DUST": 0.3
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLACKOUT",
+    "ms": 800
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#050505",
+    "c2": "#1E1A15"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.82,
+   "to": 1,
+   "y": 0.74,
+   "size": 0.062,
+   "anim": "WRITE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "FROM_DARK",
+ "minMedia": 1,
+ "maxMedia": 3,
+ "loop": false
+}

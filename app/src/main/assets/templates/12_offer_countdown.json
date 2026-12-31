@@ -1,0 +1,191 @@
+{
+ "formatVersion": 1,
+ "id": "offer_countdown",
+ "name": "عرض لا يتكرر",
+ "nameEn": "Special Offer",
+ "description": "السعر السابق ثم الحالي بضربات واضحة مناسبة للعروض",
+ "descriptionEn": "Old price, then the new one, with clear hits",
+ "categories": [
+  "sale",
+  "price",
+  "store",
+  "fast",
+  "gold"
+ ],
+ "durationMs": 10000,
+ "look": "ROYAL_GOLD",
+ "light": "#FFDFA0",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#16060A",
+  "c2": "#5A1626"
+ },
+ "fx": {
+  "VIGNETTE": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 1.6,
+   "motion": {
+    "type": "SPEED_RAMP",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.8
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.3,
+   "motion": {
+    "type": "DYNAMIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CAMERA_SHAKE",
+    "ms": 300
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.3,
+   "motion": {
+    "type": "PUSH_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MOTION_BLUR",
+    "ms": 380
+   },
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.2,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SEAMLESS_ZOOM",
+    "ms": 420
+   },
+   "fx": {
+    "SPOTLIGHT": 0.5,
+    "GLINT": 0.5
+   },
+   "fit": "CARD"
+  },
+  {
+   "slot": "END",
+   "weight": 1.7,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "WHITE_FLASH",
+    "ms": 260
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#16060A",
+    "c2": "#5A1626"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{offer}",
+   "from": 0.0,
+   "to": 0.3,
+   "y": 0.14,
+   "size": 0.064,
+   "anim": "DROP",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{discount}",
+   "from": 0.12,
+   "to": 0.52,
+   "y": 0.84,
+   "size": 0.1,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{old_price}",
+   "from": 0.54,
+   "to": 0.72,
+   "y": 0.8,
+   "size": 0.05,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{price}",
+   "from": 0.72,
+   "to": 1,
+   "y": 0.84,
+   "size": 0.09,
+   "anim": "DROP",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}

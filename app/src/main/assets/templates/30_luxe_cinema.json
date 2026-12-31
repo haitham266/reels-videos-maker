@@ -1,0 +1,165 @@
+{
+ "formatVersion": 1,
+ "id": "luxe_cinema",
+ "name": "سينما الفخامة",
+ "nameEn": "Luxe Cinema",
+ "description": "إطار عريض وضباب وتوهج عدسة كإعلان سينمائي",
+ "descriptionEn": "Widescreen, haze and flares like a film spot",
+ "categories": [
+  "cinematic",
+  "royal",
+  "diamond",
+  "necklace",
+  "set",
+  "mystery"
+ ],
+ "durationMs": 18000,
+ "look": "CINEMATIC_JEWELRY",
+ "light": "#FFE0B0",
+ "bg": {
+  "pattern": "STAGE",
+  "c1": "#040404",
+  "c2": "#4B3E2A"
+ },
+ "fx": {
+  "LETTERBOX": 1.0,
+  "FOG": 0.45,
+  "VIGNETTE": 0.35
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 3,
+   "motion": {
+    "type": "REVEAL",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "LENS_FLARE": 0.5
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.6,
+   "motion": {
+    "type": "PARALLAX",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLACKOUT",
+    "ms": 900
+   },
+   "fx": {
+    "RIM_LIGHT": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.2,
+   "motion": {
+    "type": "DETAIL_ZOOM",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 800
+   },
+   "fx": {
+    "TILT_SHIFT": 0.7,
+    "GLINT": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.6,
+   "motion": {
+    "type": "ORBIT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1000
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.7,
+    "LENS_FLARE": 0.4
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2.6,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "BLACKOUT",
+    "ms": 1000
+   },
+   "fx": {
+    "LENS_FLARE": 0.5,
+    "SMOKE": 0.4
+   },
+   "bg": {
+    "pattern": "STAGE",
+    "c1": "#040404",
+    "c2": "#4B3E2A"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.55,
+   "to": 0.98,
+   "y": 0.8,
+   "size": 0.05,
+   "anim": "BLUR_IN",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 7,
+ "loop": false
+}

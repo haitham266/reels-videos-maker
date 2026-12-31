@@ -1,0 +1,160 @@
+{
+ "formatVersion": 1,
+ "id": "mens_edge",
+ "name": "الحضور الرجالي",
+ "nameEn": "Men's Edge",
+ "description": "تباين عالٍ وزوايا حادة وحركة محسوبة",
+ "descriptionEn": "High contrast, hard edges, measured motion",
+ "categories": [
+  "men",
+  "black",
+  "ring",
+  "bracelet",
+  "white_gold",
+  "cinematic"
+ ],
+ "durationMs": 11000,
+ "look": "LUXURY_BLACK",
+ "light": "#E8EEF5",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {
+  "LETTERBOX": 0.7,
+  "SMOKE": 0.4,
+  "GRAIN": 0.2
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.2,
+   "motion": {
+    "type": "SLIDE",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "RIM_LIGHT": 0.8
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.7,
+   "motion": {
+    "type": "TILT_DOWN",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GLASS",
+    "ms": 600
+   },
+   "fx": {
+    "RIM_LIGHT": 0.6,
+    "METAL_SHINE": 0.4
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.5,
+   "motion": {
+    "type": "SPEED_RAMP",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MOTION_BLUR",
+    "ms": 420
+   },
+   "fx": {
+    "RIM_LIGHT": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "GLASS",
+    "ms": 700
+   },
+   "fx": {
+    "SMOKE": 0.5,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#050505",
+    "c2": "#1E1A15"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.1,
+   "to": 0.6,
+   "y": 0.8,
+   "size": 0.056,
+   "anim": "WRITE",
+   "style": "SILVER",
+   "x": 0.5,
+   "font": "TAJAWAL_BOLD"
+  },
+  {
+   "text": "{product}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.8,
+   "size": 0.044,
+   "anim": "FADE",
+   "style": "SILVER",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "LIGHT_REFLECTION",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}

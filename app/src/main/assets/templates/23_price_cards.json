@@ -1,0 +1,177 @@
+{
+ "formatVersion": 1,
+ "id": "price_cards",
+ "name": "بطاقات الأسعار",
+ "nameEn": "Price Cards",
+ "description": "المنتج والسعر والمواصفات التي تدخلها أنت بوضوح",
+ "descriptionEn": "The product, price and specs you typed, clearly",
+ "categories": [
+  "price",
+  "store",
+  "catalog",
+  "single",
+  "gold"
+ ],
+ "durationMs": 11000,
+ "look": "NATURAL_PRODUCT",
+ "light": "#FFEBC4",
+ "bg": {
+  "pattern": "VELVET",
+  "c1": "#060506",
+  "c2": "#2A2628"
+ },
+ "fx": {
+  "VIGNETTE": 0.25
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.8,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 0.7
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.7
+   },
+   "fit": "CARD"
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.2,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SLIDE",
+    "ms": 600
+   },
+   "fx": {
+    "GLINT": 0.4
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.2,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 0.7
+   },
+   "transition": {
+    "type": "SLIDE",
+    "ms": 600
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.7,
+    "LIGHT_SWEEP": 0.5
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 1.9,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "VELVET",
+    "c1": "#060506",
+    "c2": "#2A2628"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{product}",
+   "from": 0.0,
+   "to": 1,
+   "y": 0.1,
+   "size": 0.054,
+   "anim": "FADE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{karat}",
+   "from": 0.08,
+   "to": 0.36,
+   "y": 0.85,
+   "size": 0.046,
+   "anim": "RISE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{weight}",
+   "from": 0.38,
+   "to": 0.64,
+   "y": 0.85,
+   "size": 0.046,
+   "anim": "RISE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{price}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.86,
+   "size": 0.076,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}

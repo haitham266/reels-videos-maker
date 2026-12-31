@@ -1,0 +1,169 @@
+{
+ "formatVersion": 1,
+ "id": "twin_rings",
+ "name": "الدبلتان",
+ "nameEn": "Two Bands",
+ "description": "قطعتان بالتناوب يجمعهما مشهد أخير واحد",
+ "descriptionEn": "Two pieces in dialogue, joined in one last shot",
+ "categories": [
+  "bridal",
+  "ring",
+  "compare",
+  "romantic",
+  "men",
+  "women"
+ ],
+ "durationMs": 12000,
+ "look": "ROSE_GOLD",
+ "light": "#FFDCC8",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#2A1416",
+  "c2": "#8A5650"
+ },
+ "fx": {
+  "VIGNETTE": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "MEDIA",
+   "weight": 1.7,
+   "motion": {
+    "type": "PAN_RIGHT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "METAL_SHINE": 0.5
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.7,
+   "motion": {
+    "type": "PAN_LEFT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SWIPE",
+    "ms": 700
+   },
+   "fx": {
+    "METAL_SHINE": 0.5
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.4,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MATCH_CUT",
+    "ms": 600
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.4,
+   "motion": {
+    "type": "MACRO",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MATCH_CUT",
+    "ms": 600
+   }
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.4,
+   "motion": {
+    "type": "PULL_BACK",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIQUID",
+    "ms": 900
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6,
+    "GLINT": 0.4
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 800
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#2A1416",
+    "c2": "#8A5650"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.62,
+   "to": 1,
+   "y": 0.8,
+   "size": 0.056,
+   "anim": "BLUR_IN",
+   "style": "ROSE",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "LIGHT_REFLECTION",
+ "minMedia": 2,
+ "maxMedia": 5,
+ "loop": false
+}

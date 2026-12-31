@@ -1,0 +1,149 @@
+{
+ "formatVersion": 1,
+ "id": "one_take_macro",
+ "name": "لقطة واحدة",
+ "nameEn": "One Take",
+ "description": "حركة واحدة متصلة تسافر فوق تفاصيل القطعة دون أي قطع",
+ "descriptionEn": "One unbroken move that travels over the details",
+ "categories": [
+  "single",
+  "macro",
+  "detail",
+  "calm",
+  "silent",
+  "loop",
+  "ring",
+  "diamond"
+ ],
+ "durationMs": 10000,
+ "look": "PREMIUM_MACRO",
+ "light": "#FFF1DA",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#050505",
+  "c2": "#1E1A15"
+ },
+ "fx": {
+  "VIGNETTE": 0.35
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 8.2,
+   "motion": {
+    "type": "CUSTOM",
+    "intensity": 1.0,
+    "easing": "EASE",
+    "keys": [
+     {
+      "t": 0,
+      "zoom": 1.05,
+      "x": 0.5,
+      "y": 0.5,
+      "rot": 0
+     },
+     {
+      "t": 0.3,
+      "zoom": 2.1,
+      "x": 0.42,
+      "y": 0.36,
+      "rot": 2
+     },
+     {
+      "t": 0.62,
+      "zoom": 2.4,
+      "x": 0.6,
+      "y": 0.52,
+      "rot": -2
+     },
+     {
+      "t": 1,
+      "zoom": 1.1,
+      "x": 0.5,
+      "y": 0.5,
+      "rot": 0
+     }
+    ]
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GLINT": 0.45,
+    "TILT_SHIFT": 0.7,
+    "LIGHT_SWEEP": 0.4
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 900
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#050505",
+    "c2": "#1E1A15"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{product}",
+   "from": 0.7,
+   "to": 1,
+   "y": 0.8,
+   "size": 0.05,
+   "anim": "BLUR_IN",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 1,
+ "loop": false
+}

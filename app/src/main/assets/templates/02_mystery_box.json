@@ -1,0 +1,172 @@
+{
+ "formatVersion": 1,
+ "id": "mystery_box",
+ "name": "سرّ العلبة",
+ "nameEn": "The Secret Box",
+ "description": "شق ضوء يتسع تدريجياً كأن علبة المجوهرات تُفتح",
+ "descriptionEn": "A widening slit of light, like a box being opened",
+ "categories": [
+  "mystery",
+  "box",
+  "gift",
+  "romantic",
+  "single",
+  "black"
+ ],
+ "durationMs": 12000,
+ "look": "LUXURY_BLACK",
+ "light": "#FFDCA0",
+ "bg": {
+  "pattern": "VELVET",
+  "c1": "#2A0508",
+  "c2": "#7A1520"
+ },
+ "fx": {
+  "VIGNETTE": 0.5,
+  "SMOKE": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "BLANK",
+   "weight": 1.6,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "GOLD_DUST": 0.2,
+    "FROM_DARK": 0.9
+   }
+  },
+  {
+   "slot": "HERO",
+   "weight": 2.4,
+   "motion": {
+    "type": "LIGHT_REVEAL",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUXURY_REVEAL",
+    "ms": 1300
+   },
+   "fx": {
+    "RIM_LIGHT": 0.6
+   }
+  },
+  {
+   "slot": "SAME",
+   "weight": 2.4,
+   "motion": {
+    "type": "DETAIL_ZOOM",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUMA_FADE",
+    "ms": 700
+   },
+   "fx": {
+    "GLINT": 0.6
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 2.4,
+   "motion": {
+    "type": "PULL_BACK",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 800
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.6
+   },
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LUXURY_REVEAL",
+    "ms": 1200
+   },
+   "fx": {
+    "GOLD_DUST": 0.35,
+    "VIGNETTE": 0.4
+   },
+   "bg": {
+    "pattern": "VELVET",
+    "c1": "#2A0508",
+    "c2": "#7A1520"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.02,
+   "to": 0.24,
+   "y": 0.5,
+   "size": 0.06,
+   "anim": "BLUR_IN",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{product}",
+   "from": 0.68,
+   "to": 0.98,
+   "y": 0.8,
+   "size": 0.046,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "FROM_DARK",
+ "minMedia": 1,
+ "maxMedia": 5,
+ "loop": false
+}

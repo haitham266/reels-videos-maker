@@ -1,0 +1,176 @@
+{
+ "formatVersion": 1,
+ "id": "gulf_glamour",
+ "name": "فخامة خليجية",
+ "nameEn": "Gulf Glamour",
+ "description": "رخام أسود وعروق ذهبية ولمعان معدني قوي",
+ "descriptionEn": "Black marble, gold veins and strong metallic shine",
+ "categories": [
+  "gulf",
+  "set",
+  "necklace",
+  "bracelet",
+  "gold",
+  "royal",
+  "women"
+ ],
+ "durationMs": 13000,
+ "look": "LUXURY_BLACK",
+ "light": "#FFD890",
+ "bg": {
+  "pattern": "MARBLE",
+  "c1": "#0D0D0F",
+  "c2": "#B89A62"
+ },
+ "fx": {
+  "BLOOM": 0.35,
+  "VIGNETTE": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 2.4,
+   "motion": {
+    "type": "DOLLY_ZOOM",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "METAL_SHINE": 0.8
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.9,
+   "motion": {
+    "type": "SLIDE",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 700
+   },
+   "fx": {
+    "METAL_SHINE": 0.6,
+    "FLOOR_REFLECTION": 0.6
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.7,
+   "motion": {
+    "type": "ORBIT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DIAMOND_REVEAL",
+    "ms": 700
+   },
+   "fx": {
+    "LIGHT_SWEEP": 0.8
+   },
+   "repeat": true
+  },
+  {
+   "slot": "HERO",
+   "weight": 2,
+   "motion": {
+    "type": "DETAIL_ZOOM",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 700
+   },
+   "fx": {
+    "GLINT": 0.7,
+    "METAL_SHINE": 0.5
+   }
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "LIGHT_SWEEP",
+    "ms": 800
+   },
+   "fx": {
+    "GOLD_DUST": 0.4
+   },
+   "bg": {
+    "pattern": "MARBLE",
+    "c1": "#0D0D0F",
+    "c2": "#B89A62"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.05,
+   "to": 0.42,
+   "y": 0.82,
+   "size": 0.06,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "font": "REEM_KUFI"
+  },
+  {
+   "text": "{karat}",
+   "from": 0.55,
+   "to": 0.8,
+   "y": 0.84,
+   "size": 0.05,
+   "anim": "FADE",
+   "style": "GOLD",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "LIGHT_REFLECTION",
+ "minMedia": 1,
+ "maxMedia": 9,
+ "loop": false
+}

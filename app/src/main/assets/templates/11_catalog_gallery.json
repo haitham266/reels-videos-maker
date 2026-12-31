@@ -1,0 +1,142 @@
+{
+ "formatVersion": 1,
+ "id": "catalog_gallery",
+ "name": "الكتالوج المتحرك",
+ "nameEn": "Moving Catalogue",
+ "description": "كل قطعة في بطاقة أنيقة بإيقاع ثابت",
+ "descriptionEn": "Each piece on its own card at a steady pace",
+ "categories": [
+  "catalog",
+  "multi",
+  "store",
+  "set",
+  "price",
+  "new"
+ ],
+ "durationMs": 18000,
+ "look": "NATURAL_PRODUCT",
+ "light": "#FFF1D8",
+ "bg": {
+  "pattern": "MARBLE",
+  "c1": "#F3F0EC",
+  "c2": "#A9A39B"
+ },
+ "fx": {},
+ "scenes": [
+  {
+   "slot": "MEDIA",
+   "weight": 1.8,
+   "motion": {
+    "type": "ZOOM_IN",
+    "intensity": 0.6
+   },
+   "transition": {
+    "type": "SLIDE",
+    "ms": 550
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.6
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.8,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "SLIDE_UP",
+    "ms": 550
+   },
+   "fx": {
+    "FLOOR_REFLECTION": 0.6,
+    "LIGHT_SWEEP": 0.5
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "bg": {
+    "pattern": "MARBLE",
+    "c1": "#F3F0EC",
+    "c2": "#A9A39B"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{collection}",
+   "from": 0,
+   "to": 0.95,
+   "y": 0.09,
+   "size": 0.044,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.1,
+   "to": 0.95,
+   "y": 0.92,
+   "size": 0.032,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "shine": false
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  }
+ ],
+ "logoAnim": "GOLD_SHINE",
+ "minMedia": 3,
+ "maxMedia": 20,
+ "loop": false
+}

@@ -1,0 +1,150 @@
+{
+ "formatVersion": 1,
+ "id": "pearl_whisper",
+ "name": "همس اللؤلؤ",
+ "nameEn": "Pearl Whisper",
+ "description": "تلاشيات طويلة وأمواج ساتان ناعمة وضوء دافئ",
+ "descriptionEn": "Long dissolves, satin light waves, warm light",
+ "categories": [
+  "pearl",
+  "calm",
+  "women",
+  "romantic",
+  "earring",
+  "necklace",
+  "white",
+  "silent"
+ ],
+ "durationMs": 15000,
+ "look": "PEARL_WHITE",
+ "light": "#FFF4E2",
+ "bg": {
+  "pattern": "SILK",
+  "c1": "#8F7A5C",
+  "c2": "#F2E4CC"
+ },
+ "fx": {
+  "SOFT_GLOW": 0.5
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 3.4,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fx": {
+    "SATIN_WAVES": 0.8
+   }
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 3,
+   "motion": {
+    "type": "ZOOM_OUT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1500
+   },
+   "fx": {
+    "SATIN_WAVES": 0.6,
+    "BOKEH": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 3,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "MORPH",
+    "ms": 1400
+   },
+   "fx": {
+    "SATIN_WAVES": 0.7
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 2.4,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 1200
+   },
+   "fx": {
+    "SATIN_WAVES": 0.5
+   },
+   "bg": {
+    "pattern": "SILK",
+    "c1": "#8F7A5C",
+    "c2": "#F2E4CC"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.16,
+   "to": 0.6,
+   "y": 0.8,
+   "size": 0.054,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "font": "AREF_RUQAA"
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "PEARL",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "GOLD",
+   "x": 0.5,
+   "onEnd": true
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 6,
+ "loop": false
+}

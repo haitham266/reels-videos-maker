@@ -1,0 +1,155 @@
+{
+ "formatVersion": 1,
+ "id": "little_star",
+ "name": "نجمتي الصغيرة",
+ "nameEn": "Little Star",
+ "description": "حركة مرحة وناعمة لمجوهرات الأطفال",
+ "descriptionEn": "Playful, gentle motion for children's pieces",
+ "categories": [
+  "kids",
+  "gift",
+  "white",
+  "fast",
+  "bracelet",
+  "necklace"
+ ],
+ "durationMs": 10000,
+ "look": "SOFT_CHAMPAGNE",
+ "light": "#FFF3D6",
+ "bg": {
+  "pattern": "GRADIENT",
+  "c1": "#E9E2D8",
+  "c2": "#FFFDF9"
+ },
+ "fx": {
+  "BOKEH": 0.6,
+  "SOFT_GLOW": 0.3
+ },
+ "scenes": [
+  {
+   "slot": "HERO",
+   "weight": 1.9,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.3
+   },
+   "transition": {
+    "type": "DISSOLVE",
+    "ms": 600
+   },
+   "fit": "CARD"
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.5,
+   "motion": {
+    "type": "ROTATE",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CIRCLE_REVEAL",
+    "ms": 600
+   },
+   "fx": {
+    "SPARKLES": 0.5
+   },
+   "repeat": true
+  },
+  {
+   "slot": "MEDIA",
+   "weight": 1.5,
+   "motion": {
+    "type": "FLOAT",
+    "intensity": 1.3
+   },
+   "transition": {
+    "type": "SLIDE_UP",
+    "ms": 500
+   },
+   "fit": "CARD",
+   "repeat": true
+  },
+  {
+   "slot": "END",
+   "weight": 1.7,
+   "motion": {
+    "type": "STATIC",
+    "intensity": 1.0
+   },
+   "transition": {
+    "type": "CIRCLE_REVEAL",
+    "ms": 600
+   },
+   "fx": {
+    "BOKEH": 0.5
+   },
+   "bg": {
+    "pattern": "GRADIENT",
+    "c1": "#E9E2D8",
+    "c2": "#FFFDF9"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "{tagline}",
+   "from": 0.05,
+   "to": 0.6,
+   "y": 0.86,
+   "size": 0.058,
+   "anim": "WORDS",
+   "style": "ROSE",
+   "x": 0.5,
+   "font": "EL_MESSIRI"
+  },
+  {
+   "text": "{price}",
+   "from": 0.66,
+   "to": 1,
+   "y": 0.86,
+   "size": 0.058,
+   "anim": "SCALE",
+   "style": "ROSE",
+   "x": 0.5
+  },
+  {
+   "text": "{brand}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.42,
+   "size": 0.085,
+   "anim": "SCALE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true
+  },
+  {
+   "text": "{slogan}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.6,
+   "size": 0.04,
+   "anim": "FADE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  },
+  {
+   "text": "{contact}",
+   "from": 0.0,
+   "to": 1.0,
+   "y": 0.68,
+   "size": 0.038,
+   "anim": "RISE",
+   "style": "BLACK",
+   "x": 0.5,
+   "onEnd": true,
+   "shine": false
+  }
+ ],
+ "logoAnim": "CINEMATIC",
+ "minMedia": 1,
+ "maxMedia": 8,
+ "loop": false
+}
