@@ -69,7 +69,7 @@ interface RepoEntry { fun repo(): ProjectRepo }
 @Serializable
 data class Settings(
     val appName: String = "", val dark: Boolean = true, val accent: String = "#D9B777", val exportSide: Int = 1080, val exportFps: Int = 30, val hevc: Boolean = false,
-    val safeZones: Boolean = true, val favorites: Set<String> = emptySet(), val taste: Map<String, Int> = emptyMap(), val product: ProductInfo = ProductInfo(),
+    val safeZones: Boolean = true, val favorites: Set<String> = emptySet(), val taste: Map<String, Int> = emptyMap(), val used: Map<String, Int> = emptyMap(), val product: ProductInfo = ProductInfo(),
 ) { fun options() = ExportOptions(exportSide, exportFps, hevc) }
 
 private val Context.store by preferencesDataStore("settings")
@@ -82,7 +82,7 @@ class SettingsRepo @Inject constructor(@ApplicationContext private val c: Contex
     suspend fun update(f: (Settings) -> Settings) { c.store.edit { p -> p[sKey] = AppJson.encodeToString(f(p[sKey]?.let { runCatching { AppJson.decodeFromString<Settings>(it) }.getOrNull() } ?: Settings())) } }
     suspend fun updateBrand(f: (BrandKit) -> BrandKit) { c.store.edit { p -> p[bKey] = AppJson.encodeToString(f(p[bKey]?.let { runCatching { AppJson.decodeFromString<BrandKit>(it) }.getOrNull() } ?: BrandKit())) } }
     /** Local taste memory: what was opened, exported or thrown away. Never leaves the phone. */
-    suspend fun learn(template: String, points: Int) = update { it.copy(taste = it.taste + (template to ((it.taste[template] ?: 0) + points).coerceIn(-5, 20))) }
+    suspend fun learn(template: String, points: Int) = update { it.copy(used = if (points > 0) it.used + (template to (it.used[template] ?: 0) + 1) else it.used, taste = it.taste + (template to ((it.taste[template] ?: 0) + points).coerceIn(-5, 20))) }
 
     suspend fun importLogo(uri: Uri): String = withContext(Dispatchers.IO) {
         val name = c.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "logo.png"

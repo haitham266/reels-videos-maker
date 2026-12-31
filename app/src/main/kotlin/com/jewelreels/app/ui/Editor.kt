@@ -102,7 +102,7 @@ fun Editor(m: AppModel, back: () -> Unit, openOther: (String) -> Unit) {
             Column(Modifier.fillMaxWidth().height(264.dp).background(MaterialTheme.colorScheme.surfaceContainerLow).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 when (tab) {
                     Tab.SCENE -> p.scenes.getOrNull(sel)?.let { ScenePanel(e, p, it, sel, it.media?.uri in missing) { player.position.value } }
-                    Tab.TEXT -> TextPanel(e, p, player); Tab.LOGO -> LogoPanel(e, p); Tab.SOUND -> SoundPanel(e, p); Tab.LOOK -> LookPanel(e, p); Tab.FX -> FxPanel(e, p, sel)
+                    Tab.TEXT -> TextPanel(e, p, player); Tab.LOGO -> LogoPanel(e, p); Tab.SOUND -> SoundPanel(e, p, player); Tab.LOOK -> LookPanel(e, p); Tab.FX -> FxPanel(e, p, sel)
                 }
             }
         }
@@ -233,15 +233,30 @@ private fun LogoPanel(e: EditorModel, p: Project) {
 }
 
 @Composable
-private fun SoundPanel(e: EditorModel, p: Project) {
+private fun SoundPanel(e: EditorModel, p: Project, player: PreviewPlayer) {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(e::setMusic) }; val mu = p.music
     Row(Modifier.fillMaxWidth().clickable { pick.launch(arrayOf("audio/*")) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.MusicNote, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(12.dp)); Text(mu?.name ?: tr("اختر ملفاً صوتياً من هاتفك", "Choose an audio file on your phone"), Modifier.weight(1f)); if (mu != null) IconButton({ e.edit { it.copy(music = null) } }) { Icon(Icons.Rounded.Close, tr("إزالة الموسيقى", "Remove music")) } }
     if (mu == null) return
     fun set(k: String, f: (MusicTrack) -> MusicTrack) = e.edit(k) { q -> q.copy(music = q.music?.let(f)) }
-    Button({ e.beatSync() }, Modifier.padding(horizontal = 16.dp)) { Icon(Icons.Rounded.GraphicEq, null); Spacer(Modifier.width(8.dp)); Text(tr("اضبط القصّات على الإيقاع", "Align cuts to the beat")) }
-    if (mu.bpm > 0) Text("${mu.bpm.toInt()} BPM", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall)
+    val pos by player.position.collectAsState(); val gold = MaterialTheme.colorScheme.primary; val grey = MaterialTheme.colorScheme.outline
+    // Beats above, cuts below, playhead across: shows at a glance whether the cuts sit on the music.
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(34.dp)) {
+            val t = p.durationMs.toFloat().coerceAtLeast(1f)
+            fun line(ms: Float, y0: Float, y1: Float, c: Color, w: Float) = drawLine(c, androidx.compose.ui.geometry.Offset(ms / t * size.width, y0 * size.height), androidx.compose.ui.geometry.Offset(ms / t * size.width, y1 * size.height), w.dp.toPx())
+            mu.beats.forEach { line(it.toFloat(), .05f, .45f, gold, 1.5f) }; (1..p.scenes.lastIndex).forEach { line(p.startOf(it).toFloat(), .55f, .95f, grey, 3f) }; line(pos, 0f, 1f, Color.White, 1f)
+        }
+    }
+    Text(if (mu.beats.isEmpty()) tr("لا نقاط مزامنة بعد", "No sync points yet") else if (mu.manual) tr("${mu.beats.size} نقطة وضعتها بيدك", "${mu.beats.size} points placed by you") else tr("${mu.beats.size} نبضة، ${mu.bpm.toInt()} في الدقيقة", "${mu.beats.size} beats, ${mu.bpm.toInt()} BPM"), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodySmall)
+    Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
+        Button({ e.beatSync() }, Modifier.weight(1f).testTag("beatSync")) { Text(tr("مزامنة تلقائية", "Auto sync"), maxLines = 1) }
+        OutlinedButton({ e.tapBeat(player.position.value) }, Modifier.weight(1f).testTag("tapBeat")) { Text(tr("نقطة هنا", "Point here"), maxLines = 1) }
+    }
+    if (mu.beats.isNotEmpty()) Row(Modifier.padding(horizontal = 8.dp)) { TextButton({ e.snapToPoints() }) { Text(tr("انقل القصّات إلى النقاط", "Move cuts to the points")) }; TextButton({ e.clearBeats() }) { Text(tr("مسح النقاط", "Clear points")) } }
+    Toggle(tr("إعادة التوقيت مع كل موسيقى جديدة", "Re-time when the music changes"), mu.autoSync) { v -> e.edit { q -> q.copy(music = q.music?.copy(autoSync = v)) } }
+    Knob(tr("نبض الحركة والضوء", "Camera & light pulse"), mu.pulse, 0f..1f) { v -> set("pulse") { it.copy(pulse = v) } }
     Knob(tr("المستوى", "Volume"), mu.volume, 0f..1.5f) { v -> set("vol") { it.copy(volume = v) } }
-    Knob(tr("ابدأ الموسيقى من", "Start the track at"), mu.startMs / 1000f, 0f..180f, { time(it * 1000) }) { v -> set("ms") { it.copy(startMs = (v * 1000).toLong()) } }
+    Knob(tr("ابدأ الموسيقى من", "Start the track at"), mu.startMs / 1000f, 0f..180f, { time(it * 1000) }) { v -> e.musicStart((v * 1000).toLong()) }
     Knob(tr("دخول تدريجي", "Fade in"), mu.fadeInMs / 1000f, 0f..4f, { String.format(java.util.Locale.US, "%.1f", it) }) { v -> set("fi") { it.copy(fadeInMs = (v * 1000).toInt()) } }; Knob(tr("خروج تدريجي", "Fade out"), mu.fadeOutMs / 1000f, 0f..5f, { String.format(java.util.Locale.US, "%.1f", it) }) { v -> set("fo") { it.copy(fadeOutMs = (v * 1000).toInt()) } }
 }
 

@@ -95,7 +95,11 @@ class AppModel @Inject constructor(@ApplicationContext private val c: Context, v
 
     private fun tone(items: List<Item>) = items.map { it.tone }.filter { it != MetalTone.UNKNOWN }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: MetalTone.UNKNOWN
 
-    private suspend fun finish(p: Project, d: Draft, beats: List<Int>): Project = p.copy(music = d.music, createdAt = System.currentTimeMillis()).let { if (beats.isNotEmpty()) Timeline.snapToBeats(it, beats) else it }
+    private fun finish(p: Project, d: Draft, b: BeatInfo?): Project {
+        val fast = p.scenes.isNotEmpty() && p.durationMs / p.scenes.size < 1300
+        val q = p.copy(music = d.music?.copy(autoSync = d.beatSync, pulse = if (d.beatSync) (if (fast) .8f else .3f) else 0f), createdAt = System.currentTimeMillis())
+        return if (b != null) Timeline.syncTo(q, b.beatsMs, b.bpm) else q
+    }
 
     fun generate(count: Int = 10) = launch {
         val d = draft.value; val media = d.items.mapNotNull { it.media }
@@ -107,7 +111,7 @@ class AppModel @Inject constructor(@ApplicationContext private val c: Context, v
             prefs.update { it.copy(product = d.product) }
             val seed = (System.currentTimeMillis() % 100000).toInt() + 31 * ++round
             val list = withContext(Dispatchers.Default) {
-                val beats = d.music?.takeIf { d.beatSync || pl.beatSync }?.let { m -> Audio.beats(c, m.uri, m.startMs, 60_000).takeIf { it.confidence > .08f }?.beatsMs }.orEmpty()
+                val beats = d.music?.takeIf { d.beatSync || pl.beatSync }?.let { m -> Audio.beats(c, m.uri, m.startMs, 60_000).takeIf { it.confidence > .08f } }
                 val pool = all.filter { "before_after" !in it.categories }
                 val ranked = PromptParser.rankFor(pl, Director.rank(pool, media, tone(d.items), s.taste, seed))
                 (0 until count).map { i ->
@@ -132,7 +136,7 @@ class AppModel @Inject constructor(@ApplicationContext private val c: Context, v
             val b = prefs.brand.first(); prefs.update { it.copy(product = d.product) }
             val t = if (d.templateId == "studio") STUDIO else templates.load().first { it.id == d.templateId }
             val p = withContext(Dispatchers.Default) {
-                val beats = d.music?.takeIf { d.beatSync }?.let { m -> Audio.beats(c, m.uri, m.startMs, 60_000).takeIf { it.confidence > .08f }?.beatsMs }.orEmpty()
+                val beats = d.music?.takeIf { d.beatSync }?.let { m -> Audio.beats(c, m.uri, m.startMs, 60_000).takeIf { it.confidence > .08f } }
                 finish(TemplateEngine.build(t, media, b, d.product, projects.newId(), t.title(), 0, 1, d.durationMs ?: if (t === STUDIO) media.size * 2500 else t.durationMs, keepOrder = t === STUDIO || "before_after" in t.categories), d, beats)
             }
             store(p, 1); done(p.id)
@@ -203,16 +207,26 @@ class EditorModel @Inject constructor(@ApplicationContext private val c: Context
         }
         working.value = false
     }
-    fun setMusic(uri: Uri) = viewModelScope.launch { val u = withContext(Dispatchers.IO) { runCatching { keep(c, uri) }.getOrNull() }; if (u != null) edit { it.copy(music = MusicTrack(u, nameOf(c, uri))) } else note.value = tr("تعذّرت قراءة الملف الصوتي", "The audio file could not be read") }
+    fun setMusic(uri: Uri) = viewModelScope.launch {
+        val u = withContext(Dispatchers.IO) { runCatching { keep(c, uri) }.getOrNull() } ?: run { note.value = tr("تعذّرت قراءة الملف الصوتي", "The audio file could not be read"); return@launch }
+        edit { p -> p.copy(music = (p.music ?: MusicTrack(u, pulse = .3f)).copy(uri = u, name = nameOf(c, uri), startMs = 0, bpm = 0f, beats = emptyList(), manual = false)) }
+        if (project.value?.music?.autoSync == true) beatSync()
+    }
+    private var syncing: Job? = null
+    /** A new start point shifts every beat, so detected timing is worked out again; hand-made points are kept. */
+    fun musicStart(ms: Long) { edit("ms") { q -> q.copy(music = q.music?.copy(startMs = ms)) }; val m = project.value?.music ?: return; if (m.autoSync && !m.manual) { syncing?.cancel(); syncing = viewModelScope.launch { delay(700); beatSync() } } }
     fun beatSync() = viewModelScope.launch {
         val p = project.value ?: return@launch; val m = p.music ?: return@launch
         working.value = true
         val b = withContext(Dispatchers.Default) { runCatching { Audio.beats(c, m.uri, m.startMs, p.durationMs.toLong()) }.getOrNull() }
         working.value = false
-        if (b == null || b.bpm == 0f || b.confidence < .08f) { note.value = tr("لم أجد إيقاعاً واضحاً في هذا المقطع", "No clear beat was found in this track"); return@launch }
-        edit { q -> Timeline.snapToBeats(q, b.beatsMs).copy(music = q.music?.copy(bpm = b.bpm)) }
+        if (b == null || b.bpm == 0f || b.confidence < .08f) { note.value = tr("لم أجد إيقاعاً واضحاً. يمكنك وضع النقاط يدوياً أثناء التشغيل", "No clear beat was found. You can tap the points by hand while it plays"); return@launch }
+        edit { q -> if (q.music?.uri == m.uri) Timeline.syncTo(q, b.beatsMs, b.bpm) else q }
         note.value = tr("ضُبطت القصّات على إيقاع ${b.bpm.toInt()} نبضة في الدقيقة", "Cuts aligned to ${b.bpm.toInt()} BPM")
     }
+    fun tapBeat(ms: Float) = edit { q -> val m = q.music ?: return@edit q; val old = if (m.manual) m.beats else emptyList(); if (old.any { kotlin.math.abs(it - ms) < 120 }) q else q.copy(music = m.copy(beats = (old + ms.toInt()).sorted(), manual = true, bpm = 0f)) }
+    fun clearBeats() = edit { q -> q.copy(music = q.music?.copy(beats = emptyList(), manual = false, bpm = 0f)) }
+    fun snapToPoints() { edit { q -> val m = q.music ?: return@edit q; Timeline.syncTo(q, m.beats, m.bpm, m.manual) }; note.value = tr("انتقلت القصّات إلى أقرب النقاط", "Cuts moved to the nearest points") }
     fun variation(done: (String) -> Unit) = viewModelScope.launch { val p = project.value ?: return@launch; val n = repo.newId(); val seed = (System.currentTimeMillis() % 100000).toInt(); val q = Variator.vary(p, seed, n).copy(name = p.name + " · " + (seed % 100)); repo.save(p); repo.save(q); cover(q); done(n) }
     fun saveTemplate(name: String) = viewModelScope.launch { val p = project.value ?: return@launch; runCatching { templates.add(TemplateEngine.fromProject(p, "my_${System.currentTimeMillis()}", name.ifBlank { p.name })) }.onSuccess { note.value = tr("حُفظ في «قوالبي»", "Saved under “Mine”") }.onFailure { note.value = it.message } }
     fun saveCoverImage(ms: Float) = viewModelScope.launch {

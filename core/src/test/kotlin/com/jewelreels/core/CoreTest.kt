@@ -141,4 +141,12 @@ class CoreTest {
         val p = make(templates[2]); assertEquals(p, AppJson.decodeFromString<Project>(AppJson.encodeToString(p)))
         assertEquals(emptyList<String>(), TemplateIO.problems(TemplateEngine.fromProject(p, "my_one", "x")))
     }
+
+    @Test fun `new music re-times the cuts and the pulse follows its beats`() {
+        val p = make(templates[3]).copy(music = MusicTrack("a", pulse = 1f))
+        val a = Timeline.syncTo(p, List(40) { it * 500 }, 120f); val b = Timeline.syncTo(a, List(30) { 100 + it * 700 }, 86f)
+        assertNotEquals(a.scenes.map { it.durationMs }, b.scenes.map { it.durationMs }); assertTrue(abs(b.durationMs - 15000) <= 35)
+        assertTrue(Timeline.pulseAt(b, 800f) > .95f && Timeline.pulseAt(b, 1300f) < .05f); assertEquals(0f, Timeline.pulseAt(p, 800f), 0f)
+        val m = Timeline.syncTo(p, listOf(3000, 1000, 20000), 0f, true).music!!; assertEquals(listOf(1000, 3000), m.beats); assertTrue(m.manual)
+    }
 }

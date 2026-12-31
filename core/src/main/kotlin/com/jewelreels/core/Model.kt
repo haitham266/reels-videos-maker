@@ -133,6 +133,13 @@ data class MusicTrack(
     val fadeInMs: Int = 300,
     val fadeOutMs: Int = 1200,
     val bpm: Float = 0f,
+    /** Sync points in reel time (ms): detected, or tapped by hand when [manual]. */
+    val beats: List<Int> = emptyList(),
+    val manual: Boolean = false,
+    /** Cuts follow the music again whenever the track or its start changes. */
+    val autoSync: Boolean = true,
+    /** How strongly camera and light answer each beat. */
+    val pulse: Float = 0f,
 )
 
 enum class LookPreset {

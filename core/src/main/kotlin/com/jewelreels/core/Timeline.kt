@@ -196,6 +196,21 @@ object Timeline {
         )
     }
 
+    /** 1 on a beat, falling to 0 within a third of a second; scaled by the track's pulse setting. */
+    fun pulseAt(p: Project, ms: Float): Float {
+        val m = p.music ?: return 0f
+        if (m.pulse <= 0f || m.beats.isEmpty()) return 0f
+        val i = m.beats.binarySearch(ms.toInt()).let { if (it >= 0) it else -it - 2 }
+        if (i < 0) return 0f
+        return m.pulse * exp(-(ms - m.beats[i]).coerceAtLeast(0f) / 110f)
+    }
+
+    /** Stores the sync points and moves every cut to the nearest one. */
+    fun syncTo(p: Project, beats: List<Int>, bpm: Float, manual: Boolean = false): Project {
+        val inside = beats.filter { it in 0..p.durationMs }.distinct().sorted()
+        return snapToBeats(p, inside).let { q -> q.copy(music = q.music?.copy(beats = inside, bpm = bpm, manual = manual)) }
+    }
+
     fun snapToBeats(p: Project, beats: List<Int>, minScene: Int = 450): Project {
         if (beats.isEmpty() || p.scenes.size < 2) return p
         val total = p.durationMs

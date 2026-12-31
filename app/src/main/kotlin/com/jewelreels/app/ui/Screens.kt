@@ -202,7 +202,13 @@ fun Templates(m: AppModel, start: String, back: () -> Unit, open: (String) -> Un
     var cat by remember { mutableStateOf(start) }; var menu by remember { mutableStateOf(false) }; var note by remember { mutableStateOf<String?>(null) }
     val imp = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) m.launch { note = runCatching { m.templates.importPack(u) }.fold({ tr("أُضيف $it قالب", "$it templates added") }, { tr("الحزمة غير صالحة: ", "Invalid pack: ") + it.message }) } }
     val exp = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { u -> if (u != null) m.launch { val n = m.templates.exportPack(u); note = tr("صُدّر $n قالب", "$n templates exported") } }
-    val list = all.filter { t -> when (cat) { "" -> true; "fav" -> t.id in s?.favorites.orEmpty(); else -> cat in t.categories } }
+    var q by remember { mutableStateOf("") }; var len by remember { mutableIntStateOf(0) }; var cnt by remember { mutableIntStateOf(0) }
+    val used = s?.used.orEmpty()
+    val list = all.filter { t -> when (cat) { "" -> true; "fav" -> t.id in s?.favorites.orEmpty(); "used" -> (used[t.id] ?: 0) > 0; else -> cat in t.categories } }
+        .filter { t -> when (len) { 1 -> t.durationMs <= 10_000; 2 -> t.durationMs in 10_001..15_000; 3 -> t.durationMs > 15_000; else -> true } }
+        .filter { t -> when (cnt) { 1 -> t.minMedia == 1; 2 -> t.minMedia <= 5 && t.maxMedia >= 2; 3 -> t.maxMedia >= 6; else -> true } }
+        .filter { t -> val k = PromptParser.normalize(q.trim()); k.isEmpty() || (listOf(t.name, t.nameEn, t.description, t.descriptionEn) + t.categories.mapNotNull { c -> categories.find { it.first == c }?.second?.invoke() }).any { PromptParser.normalize(it).contains(k) } }
+        .let { l -> if (cat == "used") l.sortedByDescending { used[it.id] ?: 0 } else l }
     Page(tr("القوالب", "Templates"), back, actions = {
         IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, tr("المزيد", "More")) }
         DropdownMenu(menu, { menu = false }) {
@@ -211,15 +217,23 @@ fun Templates(m: AppModel, start: String, back: () -> Unit, open: (String) -> Un
         }
     }) { pad ->
         Column(Modifier.padding(pad)) {
-            Chips(categories, categories.find { it.first == cat }, { it.second() }) { cat = it.first }
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("search"), placeholder = { Text(tr("ابحث: خاتم، هادئ، عروس", "Search: ring, calm, bridal")) }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, trailingIcon = { if (q.isNotEmpty()) IconButton({ q = "" }) { Icon(Icons.Rounded.Close, tr("مسح", "Clear")) } }, singleLine = true, shape = RoundedCornerShape(14.dp))
+            Chips(categories, categories.find { it.first == cat }, { it.second() }, Modifier.padding(top = 6.dp)) { cat = it.first }
+            Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
+                Pick(listOf(tr("أي مدة", "Any length"), tr("حتى 10 ث", "Up to 10 s"), tr("11 إلى 15 ث", "11–15 s"), tr("أطول من 15 ث", "Over 15 s")), len) { len = it }
+                Pick(listOf(tr("أي عدد", "Any count"), tr("ملف واحد يكفي", "1 file is enough"), tr("2 إلى 5 ملفات", "2–5 files"), tr("6 ملفات فأكثر", "6 or more")), cnt) { cnt = it }
+            }
             note?.let { Text(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall) }
-            if (list.isEmpty()) Box(Modifier.fillMaxSize(), Alignment.Center) { Text(if (cat == "fav") tr("اضغط القلب في أي قالب ليظهر هنا", "Tap the heart on a template to keep it here") else if (cat == "custom") tr("احفظ أي مشروع كقالب من قائمة المحرر", "Save any project as a template from the editor menu") else tr("لا قوالب في هذا التصنيف", "No templates here"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (list.isEmpty()) Box(Modifier.fillMaxSize(), Alignment.Center) { Text(if (cat == "fav") tr("اضغط القلب في أي قالب ليظهر هنا", "Tap the heart on a template to keep it here") else if (cat == "custom") tr("احفظ أي مشروع كقالب من قائمة المحرر", "Save any project as a template from the editor menu") else if (cat == "used") tr("ستظهر هنا القوالب التي تستخدمها أكثر", "The templates you use most will appear here") else tr("لا قوالب تطابق البحث", "No template matches"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             LazyVerticalGrid(GridCells.Adaptive(156.dp), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 items(list, { it.id }) { t -> Column(Modifier.clickable { open(t.id) }.testTag("t-${t.id}")) { Moving(t, b ?: BrandKit()); Text(t.title(), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 1); Text(tr("${t.durationMs / 1000} ثانية، ", "${t.durationMs / 1000} s, ") + (if (t.maxMedia == 1) tr("ملف واحد", "1 file") else tr("${t.minMedia} إلى ${t.maxMedia} ملفاً", "${t.minMedia}–${t.maxMedia} files")), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
             }
         }
     }
 }
+
+@Composable
+private fun Pick(options: List<String>, at: Int, set: (Int) -> Unit) { var open by remember { mutableStateOf(false) }; Box { AssistChip({ open = true }, { Text(options[at]) }, trailingIcon = { Icon(Icons.Rounded.ExpandMore, null) }); DropdownMenu(open, { open = false }) { options.forEachIndexed { i, o -> DropdownMenuItem({ Text(o) }, { set(i); open = false }) } } } }
 
 /** Frames of the template as the engine really renders it. */
 @Composable

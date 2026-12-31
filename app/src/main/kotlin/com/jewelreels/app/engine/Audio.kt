@@ -104,7 +104,10 @@ object Audio {
 
     fun beats(ctx: Context, uri: String, startMs: Long, lengthMs: Long): BeatInfo {
         val pcm = decode(ctx, uri, startMs, lengthMs.coerceAtLeast(12_000)) ?: return BeatInfo(0f, 0f, emptyList())
-        return BeatDetector.analyze(FloatArray(pcm.size / 4) { (pcm[4 * it] + pcm[4 * it + 1]) * .5f }, RATE / 2)
+        val r = BeatDetector.analyze(FloatArray(pcm.size / 4) { (pcm[4 * it] + pcm[4 * it + 1]) * .5f }, RATE / 2)
+        // A track shorter than the reel repeats in the mix, so its beats repeat with it.
+        val len = (pcm.size / 2 * 1000L / RATE).toInt()
+        return if (r.beatsMs.isEmpty() || len < 1000) r else r.copy(beatsMs = (0..(lengthMs / len).toInt()).flatMap { k -> r.beatsMs.map { it + k * len } })
     }
 
     class Encoded(val format: MediaFormat, val samples: List<Pair<ByteBuffer, MediaCodec.BufferInfo>>)

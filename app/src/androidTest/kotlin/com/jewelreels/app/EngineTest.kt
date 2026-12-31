@@ -182,4 +182,59 @@ class EngineTest {
             Exporter.export(c, p, ExportOptions(360, 30), out, { false }) {}; val x = MediaExtractor().apply { setDataSource(out.path) }; assertEquals(1, x.trackCount); x.release(); out.delete()
         }
     }
+
+    /** Hue and saturation shift of the gold, and likeness of shape, between the original photo and a finished frame. */
+    private fun compare(src: Bitmap, out: Bitmap, m: MediaRef): Triple<Double, Double, Double> {
+        val asp = out.width.toFloat() / out.height; val ma = src.width.toFloat() / src.height
+        val cam = Camera.clampCover(Camera.evaluate(Motion(MotionType.STATIC), .5f, 1f, m.focus, emptyList()), asp, ma); val (w, h) = Camera.coverSize(asp, ma)
+        var hue = 0.0; var n = 0; var s0 = 0.0; var s1 = 0.0; val a = ArrayList<Double>(); val b = ArrayList<Double>(); val x = FloatArray(3); val y = FloatArray(3)
+        for (j in 4 until out.height - 4 step 3) for (i in 4 until out.width - 4 step 3) {
+            val u = cam.cx + ((i + .5f) / out.width - .5f) * asp / (w * cam.zoom); val v = cam.cy + ((j + .5f) / out.height - .5f) / (h * cam.zoom)
+            val p = src.getPixel((u * src.width).toInt().coerceIn(0, src.width - 1), (v * src.height).toInt().coerceIn(0, src.height - 1)); val q = out.getPixel(i, j)
+            a += Color.luminance(p).toDouble(); b += Color.luminance(q).toDouble()
+            Color.colorToHSV(p, x); Color.colorToHSV(q, y)
+            if (x[0] in 25f..60f && x[1] > .4f && x[2] > .35f && y[2] > .2f) { hue += ((y[0] - x[0] + 540) % 360) - 180; s0 += x[1]; s1 += y[1]; n++ }
+        }
+        assertTrue("gold pixels: $n", n > 200)
+        val ma0 = a.average(); val mb = b.average(); var ab = 0.0; var aa = 0.0; var bb = 0.0
+        for (k in a.indices) { ab += (a[k] - ma0) * (b[k] - mb); aa += (a[k] - ma0) * (a[k] - ma0); bb += (b[k] - mb) * (b[k] - mb) }
+        return Triple(hue / n, s1 / s0, ab / Math.sqrt(aa * bb))
+    }
+
+    @Test fun i_gold_colour_and_shape_stay_true(): Unit = runBlocking {
+        val report = StringBuilder("photo look hueShiftDeg saturationRatio shapeLikeness\n")
+        val fx = mapOf(Fx.LIGHT_SWEEP to .8f, Fx.METAL_SHINE to .6f, Fx.GLINT to .5f, Fx.BLOOM to .3f, Fx.RIM_LIGHT to .4f, Fx.DIAMOND_FIRE to .8f)
+        val names = listOf("ring", "bangles"); val media = TestData.photos().filterIndexed { i, _ -> i == 0 || i == 2 }.map { Analyzer.analyze(c, it).media }
+        var bad = ""
+        media.forEachIndexed { k, m ->
+            val src = Images.decode(c, m.uri, 1024)
+            fun p(l: LookPreset) = Project("f", "f", scenes = listOf(Scene("a", m, 1500, motion = Motion(MotionType.STATIC))), look = l, fx = fx)
+            fun check(name: String, b: Bitmap) { val (h, s, r) = compare(src, b, m); report.append("${names[k]} $name ${"%.2f".format(java.util.Locale.US, h)} ${"%.2f".format(java.util.Locale.US, s)} ${"%.3f".format(java.util.Locale.US, r)}\n"); if (abs(h) > 5 || s !in .8..1.2 || r < .93) bad += "${names[k]}/$name " }
+            LookPreset.entries.forEach { check(it.name, Stills.frames(c, p(it), listOf(750f), 270).first()) }
+            val out = File(c.cacheDir, "f.mp4"); Exporter.export(c, p(LookPreset.ROYAL_GOLD), ExportOptions(540, 24), out, { false }) {}
+            val r = MediaMetadataRetriever().apply { setDataSource(out.path) }
+            check("EXPORTED_MP4", r.getScaledFrameAtTime(750_000, MediaMetadataRetriever.OPTION_CLOSEST, 270, 480)!!); r.release(); out.delete()
+        }
+        File(TestData.evidence, "fidelity.txt").writeText(report.toString()); assertEquals(report.toString(), "", bad)
+    }
+
+    /** Nothing can leave the phone: the installed package has no internet permission. */
+    @Test fun j_no_internet() { assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED, c.checkSelfPermission("android.permission.INTERNET")) }
+
+    /** The proof asked for before the library grows: one photo and one clip, offline, saved to the gallery and played from there. */
+    @Test fun k_sample_one_photo_one_clip(): Unit = runBlocking {
+        val net = c.getSystemService(android.net.ConnectivityManager::class.java)
+        assertNull("the phone is offline", net.activeNetwork)
+        val media = listOf(TestData.photos()[0], TestData.clips()[0]).map { Analyzer.analyze(c, it).media }
+        val music = TestData.music().toString(); val beats = Audio.beats(c, music, 0, 8000)
+        var p = TemplateEngine.build(t("royal_ring_ad"), media, brand(), product, "sample", durationMs = 8000).copy(music = MusicTrack(music, pulse = .4f))
+        p = Timeline.syncTo(p, beats.beatsMs, beats.bpm)
+        assertTrue((1..p.scenes.lastIndex).count { i -> beats.beatsMs.any { abs(it - p.startOf(i)) < 25 } } >= p.scenes.size - 2)
+        val out = File(c.cacheDir, "sample.mp4"); Exporter.export(c, p, ExportOptions(1080, 30), out, { false }) {}
+        val uri = ExportService.save(c, out, "JewelReel_sample_${System.nanoTime()}.mp4"); out.copyTo(File(TestData.evidence, "sample.mp4"), true); out.delete()
+        val st = android.graphics.SurfaceTexture(0).apply { setDefaultBufferSize(1080, 1920) }; val done = java.util.concurrent.CountDownLatch(1); var err = 0
+        val pl = android.media.MediaPlayer().apply { setDataSource(c, uri); setSurface(android.view.Surface(st)); setOnCompletionListener { done.countDown() }; setOnErrorListener { _, w, _ -> err = w; done.countDown(); true }; prepare(); start() }
+        assertEquals(1080, pl.videoWidth); assertEquals(1920, pl.videoHeight); assertEquals(8000.0, pl.duration.toDouble(), 300.0)
+        assertTrue("plays to the end", done.await(90, java.util.concurrent.TimeUnit.SECONDS)); assertEquals(0, err); pl.release()
+    }
 }

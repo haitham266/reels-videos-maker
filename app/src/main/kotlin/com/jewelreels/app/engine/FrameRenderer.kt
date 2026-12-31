@@ -59,6 +59,8 @@ class FrameRenderer(private val ctx: Context, val w: Int, val h: Int, private va
             fx[f.ordinal] = if (act.b < 0) of(act.a) else of(act.a) * (1 - act.mix) + of(act.b) * act.mix
         }
         val time = ms / 1000f
+        val beat = Timeline.pulseAt(p, ms)
+        fx[Fx.GLINT.ordinal] *= 1f + .9f * beat; fx[Fx.BLOOM.ordinal] *= 1f + .6f * beat
         if (fx[Fx.GLINT.ordinal] > 0f) {
             s1.bind(); bright.use().f("uFlip", 1f).tex("uTex", src.tex.id).f("uTime", time).f("uAspect", aspect); GlUtil.draw()
             s2.bind(); star.use().f("uFlip", 1f).tex("uTex", s1.tex.id).f("uAspect", aspect); GlUtil.draw()
@@ -73,7 +75,7 @@ class FrameRenderer(private val ctx: Context, val w: Int, val h: Int, private va
         final.use().f("uFlip", flip).tex("uTex", src.tex.id).tex("uStar", if (fx[Fx.GLINT.ordinal] > 0f) s2.tex.id else empty.tex.id).tex("uBloom", if (wantBloom) b2.tex.id else empty.tex.id)
             .f("uAspect", aspect).f("uTime", time).array("uFxG", fx).f("uPx", 1f / w, 1f / h).rgb("uLight", GlUtil.rgb(p.light))
             .rgb("uSplitS", GlUtil.rgb(g.splitShadow)).rgb("uSplitH", GlUtil.rgb(g.splitHighlight)).f("uSplit", g.split)
-            .f("uExposure", g.exposure).f("uContrast", g.contrast).f("uSaturation", g.saturation).f("uTemp", g.temperature)
+            .f("uExposure", g.exposure + .10f * beat).f("uContrast", g.contrast).f("uSaturation", g.saturation).f("uTemp", g.temperature)
             .f("uShadows", g.shadows).f("uHighlights", g.highlights).f("uSharp", g.sharpness)
         GlUtil.draw()
         drawOverlays(p, ms, flip)
@@ -87,6 +89,7 @@ class FrameRenderer(private val ctx: Context, val w: Int, val h: Int, private va
         val focus = s.focus ?: s.media?.focus ?: Pt(.5f, .5f)
         val pts = s.media?.highlights.orEmpty().take(8)
         var cam = Camera.evaluate(s.motion, prog, local, focus, pts)
+        cam = cam.copy(zoom = cam.zoom * (1f + .045f * Timeline.pulseAt(p, ms)))
         if (tex != null && s.fit == Fit.COVER) cam = Camera.clampCover(cam, aspect, tex.aspect)
         val fx = FloatArray(32)
         for (f in Fx.entries) fx[f.ordinal] = max(p.fx[f] ?: 0f, s.fx[f] ?: 0f)
