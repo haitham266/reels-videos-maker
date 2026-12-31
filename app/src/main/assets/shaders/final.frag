@@ -34,7 +34,8 @@ void main() {
     c *= max(nl, 0.) / l; l = luma(c);
     c = mix(vec3(l), c, 1. + uSaturation);
     c = mix(c, c * mix(uSplitS * 1.6 + .55, uSplitH, smoothstep(.05, .75, l)), uSplit);
-    c = mix(c, 1. - exp(-(c - .82) * 5.5) * .18, step(.82, c)); // roll off instead of clipping
+    float mx = max(c.r, max(c.g, c.b));
+    if (mx > .82) c *= (1. - exp(-(mx - .82) * 5.5) * .18) / mx; // roll off as one colour: hue and saturation survive
 
     c += texture(uStar, u).rgb * uFxG[GLINT] * 1.15;
     vec3 bl = texture(uBloom, u).rgb;

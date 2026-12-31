@@ -174,6 +174,8 @@ void main() {
             c = mix(c, f * 1.06, w * tw * min(1., uFx[DIAMOND_FIRE]));
         }
     }
+    // Bright gold must stay gold: scale the whole colour down instead of letting red clip first.
+    c /= max(1., max(c.r, max(c.g, c.b)));
     vec2 fs = uFit == 0 ? (rot(uCam.w) * ((uFocus - centre) * size)) : off;
     if (uFx[SPOTLIGHT] > 0.) {
         float d = length((q - fs) * vec2(1.15, 1.));

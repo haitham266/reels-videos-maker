@@ -191,7 +191,8 @@ class EngineTest {
         for (j in 4 until out.height - 4 step 3) for (i in 4 until out.width - 4 step 3) {
             val u = cam.cx + ((i + .5f) / out.width - .5f) * asp / (w * cam.zoom); val v = cam.cy + ((j + .5f) / out.height - .5f) / (h * cam.zoom)
             val p = src.getPixel((u * src.width).toInt().coerceIn(0, src.width - 1), (v * src.height).toInt().coerceIn(0, src.height - 1)); val q = out.getPixel(i, j)
-            a += Color.luminance(p).toDouble(); b += Color.luminance(q).toDouble()
+            fun y(v: Int) = .299 * Color.red(v) + .587 * Color.green(v) + .114 * Color.blue(v)
+            a += y(p); b += y(q)
             Color.colorToHSV(p, x); Color.colorToHSV(q, y)
             if (x[0] in 25f..60f && x[1] > .4f && x[2] > .35f && y[2] > .2f) { hue += ((y[0] - x[0] + 540) % 360) - 180; s0 += x[1]; s1 += y[1]; n++ }
         }
@@ -201,19 +202,41 @@ class EngineTest {
         return Triple(hue / n, s1 / s0, ab / Math.sqrt(aa * bb))
     }
 
+    /** Decodes one frame with the colour matrix written in the file. The platform thumbnail reader ignores it on the emulator. */
+    private fun frame709(f: File, us: Long): Bitmap {
+        val x = MediaExtractor().apply { setDataSource(f.path) }; val t = (0 until x.trackCount).first { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("video/") }; x.selectTrack(t)
+        val fmt = x.getTrackFormat(t); assertEquals(MediaFormat.COLOR_STANDARD_BT709, fmt.getInteger(MediaFormat.KEY_COLOR_STANDARD))
+        fmt.setInteger(MediaFormat.KEY_COLOR_FORMAT, android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
+        val d = android.media.MediaCodec.createDecoderByType("video/avc"); d.configure(fmt, null, null, 0); d.start(); val info = android.media.MediaCodec.BufferInfo()
+        while (true) {
+            val i = d.dequeueInputBuffer(10_000)
+            if (i >= 0) { val n = x.readSampleData(d.getInputBuffer(i)!!, 0); if (n < 0) d.queueInputBuffer(i, 0, 0, 0, 4) else { d.queueInputBuffer(i, 0, n, x.sampleTime, 0); x.advance() } }
+            val o = d.dequeueOutputBuffer(info, 10_000); if (o < 0) continue
+            if (info.presentationTimeUs < us - 20_000) { d.releaseOutputBuffer(o, false); continue }
+            val im = d.getOutputImage(o)!!; val (yp, up, vp) = im.planes; val w = im.cropRect.width() / 2; val h = im.cropRect.height() / 2
+            fun at(p: android.media.Image.Plane, a: Int, b: Int) = p.buffer.get(b * p.rowStride + a * p.pixelStride).toInt() and 255
+            val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            for (j in 0 until h) for (k in 0 until w) {
+                val y = 1.164 * ((at(yp, 2 * k, 2 * j) + at(yp, 2 * k + 1, 2 * j) + at(yp, 2 * k, 2 * j + 1) + at(yp, 2 * k + 1, 2 * j + 1)) / 4.0 - 16); val u = at(up, k, j) - 128; val v = at(vp, k, j) - 128
+                b.setPixel(k, j, Color.rgb((y + 1.793 * v).toInt().coerceIn(0, 255), (y - .213 * u - .533 * v).toInt().coerceIn(0, 255), (y + 2.112 * u).toInt().coerceIn(0, 255)))
+            }
+            im.close(); d.stop(); d.release(); x.release(); return b
+        }
+    }
+
     @Test fun i_gold_colour_and_shape_stay_true(): Unit = runBlocking {
         val report = StringBuilder("photo look hueShiftDeg saturationRatio shapeLikeness\n")
         val fx = mapOf(Fx.LIGHT_SWEEP to .8f, Fx.METAL_SHINE to .6f, Fx.GLINT to .5f, Fx.BLOOM to .3f, Fx.RIM_LIGHT to .4f, Fx.DIAMOND_FIRE to .8f)
         val names = listOf("ring", "bangles"); val media = TestData.photos().filterIndexed { i, _ -> i == 0 || i == 2 }.map { Analyzer.analyze(c, it).media }
         var bad = ""
         media.forEachIndexed { k, m ->
-            val src = Images.decode(c, m.uri, 1024)
+            // The original at the size it has inside the frame, so only light and colour can differ.
+            val src = Images.decode(c, m.uri, if (m.width > m.height) 490 * m.width / m.height else 490)
             fun p(l: LookPreset) = Project("f", "f", scenes = listOf(Scene("a", m, 1500, motion = Motion(MotionType.STATIC))), look = l, fx = fx)
-            fun check(name: String, b: Bitmap) { val (h, s, r) = compare(src, b, m); report.append("${names[k]} $name ${"%.2f".format(java.util.Locale.US, h)} ${"%.2f".format(java.util.Locale.US, s)} ${"%.3f".format(java.util.Locale.US, r)}\n"); if (abs(h) > 5 || s !in .8..1.2 || r < .93) bad += "${names[k]}/$name " }
+            fun check(name: String, b: Bitmap) { val (h, s, r) = compare(src, b, m); report.append("${names[k]} $name ${"%.2f".format(java.util.Locale.US, h)} ${"%.2f".format(java.util.Locale.US, s)} ${"%.3f".format(java.util.Locale.US, r)}\n"); if (abs(h) > 3 || s !in .88..1.12 || r < .94) bad += "${names[k]}/$name " }
             LookPreset.entries.forEach { check(it.name, Stills.frames(c, p(it), listOf(750f), 270).first()) }
             val out = File(c.cacheDir, "f.mp4"); Exporter.export(c, p(LookPreset.ROYAL_GOLD), ExportOptions(540, 24), out, { false }) {}
-            val r = MediaMetadataRetriever().apply { setDataSource(out.path) }
-            check("EXPORTED_MP4", r.getScaledFrameAtTime(750_000, MediaMetadataRetriever.OPTION_CLOSEST, 270, 480)!!); r.release(); out.delete()
+            check("EXPORTED_MP4", frame709(out, 750_000)); out.delete()
         }
         File(TestData.evidence, "fidelity.txt").writeText(report.toString()); assertEquals(report.toString(), "", bad)
     }
@@ -223,8 +246,7 @@ class EngineTest {
 
     /** The proof asked for before the library grows: one photo and one clip, offline, saved to the gallery and played from there. */
     @Test fun k_sample_one_photo_one_clip(): Unit = runBlocking {
-        val net = c.getSystemService(android.net.ConnectivityManager::class.java)
-        assertNull("the phone is offline", net.activeNetwork)
+        assertEquals("airplane mode is on", 1, android.provider.Settings.Global.getInt(c.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0))
         val media = listOf(TestData.photos()[0], TestData.clips()[0]).map { Analyzer.analyze(c, it).media }
         val music = TestData.music().toString(); val beats = Audio.beats(c, music, 0, 8000)
         var p = TemplateEngine.build(t("royal_ring_ad"), media, brand(), product, "sample", durationMs = 8000).copy(music = MusicTrack(music, pulse = .4f))

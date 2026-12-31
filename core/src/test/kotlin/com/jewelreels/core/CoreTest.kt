@@ -111,7 +111,7 @@ class CoreTest {
     }
 
     @Test fun `fidelity mode limits colour change`() {
-        LookPreset.entries.map { it.grade().faithful() }.forEach { assertTrue(abs(it.temperature) <= .05f && it.saturation in -.06f..0.08f && it.split == 0f) }
+        LookPreset.entries.map { it.grade().faithful() }.forEach { assertTrue(abs(it.temperature) <= .02f && it.saturation in -.02f..0.06f && it.split == 0f) }
     }
 
     @Test fun `scorer finds the piece and prefers the sharp picture`() {

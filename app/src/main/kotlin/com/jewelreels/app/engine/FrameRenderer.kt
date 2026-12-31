@@ -103,7 +103,7 @@ class FrameRenderer(private val ctx: Context, val w: Int, val h: Int, private va
             .f("uSweep", cam.sweep).f("uSeed", (p.seed % 97).toFloat() + 1f)
             .f("uCam", cam.zoom, cam.cx, cam.cy, Math.toRadians(cam.rot.toDouble()).toFloat()).f("uCam2", cam.blur, cam.depthX, cam.depthY, cam.dark)
             .i("uFit", if (s.fit == Fit.CARD) 1 else 0).i("uBgType", bg.pattern.ordinal).rgb("uBg1", GlUtil.rgb(bg.c1)).rgb("uBg2", GlUtil.rgb(bg.c2))
-            .rgb("uLight", GlUtil.rgb(p.light)).f("uFocus", focus.x, focus.y).i("uPtN", pts.size).points("uPts", xy).array("uFx", fx)
+            .rgb("uLight", GlUtil.rgb(p.light).let { l -> if (p.fidelity) FloatArray(3) { 1f - (1f - l[it]) * .4f } else l }).f("uFocus", focus.x, focus.y).i("uPtN", pts.size).points("uPts", xy).array("uFx", fx)
         GlUtil.draw(); out.done()
     }
 

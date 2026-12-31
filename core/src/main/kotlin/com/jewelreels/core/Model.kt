@@ -156,7 +156,7 @@ data class Grade(
     /** Product Fidelity Mode: light may change, the metal and stone colour may not. */
     fun faithful() = copy(
         exposure = exposure.coerceIn(-.35f, .35f), contrast = contrast.coerceIn(-.15f, .22f),
-        saturation = saturation.coerceIn(-.06f, .08f), temperature = temperature.coerceIn(-.05f, .05f),
+        saturation = saturation.coerceIn(-.02f, .06f), temperature = temperature.coerceIn(-.02f, .02f),
         highlights = highlights.coerceIn(-.4f, .15f), split = 0f,
     )
 }
