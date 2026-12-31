@@ -1,6 +1,7 @@
 name: Android build
 on:
   push:
+    branches-ignore: [builds]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +28,50 @@ jobs:
             echo "SIGNING_STORE_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
             echo "SIGNING_KEY_ALIAS=jewelreels" >> "$GITHUB_ENV"
           fi
-      - run: ./gradlew :core:test :app:assembleRelease --stacktrace
+      - run: ./gradlew :core:test :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with: { name: JewelReelsPro-apk, path: app/build/outputs/apk/release/*.apk }
+      - uses: actions/upload-artifact@v4
+        with: { name: test-apks, path: 'app/build/outputs/apk/**/*debug*.apk', retention-days: 3 }
+  emulator:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: test-apks, path: apks }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6G
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/emulator_tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evidence, path: evidence }
+  # Latest APK and test evidence on one single-commit branch, so the APK can be downloaded straight from a phone.
+  publish:
+    needs: [build, emulator]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: in }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir out && cp in/JewelReelsPro-apk/*.apk out/JewelReelsPro.apk && (cp -r in/evidence out/evidence || true)
+          echo "Commit ${{ github.sha }}, run ${{ github.run_number }}, emulator tests: ${{ needs.emulator.result }}" > out/BUILD.txt
+          cd out && git init -q -b builds && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" builds

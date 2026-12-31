@@ -61,6 +61,11 @@ object DataModule {
     @Provides fun dao(db: AppDb): ProjectDao = db.projects()
 }
 
+/** Access for code Hilt does not construct (instrumented tests). */
+@dagger.hilt.EntryPoint
+@InstallIn(SingletonComponent::class)
+interface RepoEntry { fun repo(): ProjectRepo }
+
 @Serializable
 data class Settings(
     val appName: String = "", val dark: Boolean = true, val accent: String = "#D9B777", val exportSide: Int = 1080, val exportFps: Int = 30, val hevc: Boolean = false,

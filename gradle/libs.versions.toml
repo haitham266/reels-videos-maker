@@ -33,6 +33,7 @@ junit = "junit:junit:4.13.2"
 test-ext = "androidx.test.ext:junit:1.2.1"
 test-runner = "androidx.test:runner:1.6.2"
 test-rules = "androidx.test:rules:1.6.1"
+uiautomator = "androidx.test.uiautomator:uiautomator:2.3.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

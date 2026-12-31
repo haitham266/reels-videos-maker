@@ -13,6 +13,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -23,6 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val m: AppModel by viewModels()
     override fun attachBaseContext(c: Context) = super.attachBaseContext(Lang.wrap(c))
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         enableEdgeToEdge()
@@ -30,7 +35,7 @@ class MainActivity : ComponentActivity() {
             val s by m.settings.collectAsState()
             val set = s ?: return@setContent
             JewelTheme(set.dark, set.accent) {
-                Surface(color = MaterialTheme.colorScheme.background) {
+                Surface(Modifier.semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
                     val nav = rememberNavController()
                     val back: () -> Unit = { nav.popBackStack() }
                     fun create(t: String?) { m.newDraft(t); nav.navigate("create") }

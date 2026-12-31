@@ -62,7 +62,7 @@ fun Home(m: AppModel, auto: () -> Unit, studio: () -> Unit, go: (String) -> Unit
             item { Spacer(Modifier.height(6.dp)) }
             item { Entry(Icons.Rounded.ViewCarousel, tr("القوالب", "Templates"), tr("اختر الإخراج ثم ضع صورك", "Choose the direction, then add your photos"), "templates") { go("templates?cat=") } }
             item { Entry(Icons.Rounded.Image, tr("فيديو من صورة واحدة", "Video from one photo"), tr("قوالب صُممت لقطعة واحدة", "Templates made for a single piece")) { go("templates?cat=single") } }
-            item { Entry(Icons.Rounded.MovieEdit, tr("الاستوديو", "Studio"), tr("ابدأ بمقاطعك وعدّل كل شيء بنفسك", "Start from your clips and set everything yourself")) { studio() } }
+            item { Entry(Icons.Rounded.MovieFilter, tr("الاستوديو", "Studio"), tr("ابدأ بمقاطعك وعدّل كل شيء بنفسك", "Start from your clips and set everything yourself")) { studio() } }
             item { Entry(Icons.Rounded.GridView, tr("كتالوج متحرك", "Moving catalogue"), tr("مجموعة صور تتحول إلى عرض منتجات", "A set of photos becomes a product show")) { go("template/catalog_gallery") } }
             item { Entry(Icons.Rounded.Diamond, tr("الهوية التجارية", "Brand"), tr("الشعار والألوان وبيانات التواصل", "Logo, colours and contact details"), "brand") { go("brand") } }
             item { Entry(Icons.Rounded.VideoLibrary, tr("مشاريعي", "My projects"), if (rows.isEmpty()) tr("لا مشاريع بعد", "Nothing yet") else tr("${rows.size} مشروع محفوظ على هاتفك", "${rows.size} saved on your phone"), "projects") { go("projects?fav=0") } }

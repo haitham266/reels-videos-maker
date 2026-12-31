@@ -1,0 +1,185 @@
+package com.jewelreels.app
+
+import android.content.ContentValues
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import android.provider.MediaStore
+import androidx.room.Room
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.jewelreels.app.data.AppDb
+import com.jewelreels.app.data.ProjectRepo
+import com.jewelreels.app.engine.*
+import com.jewelreels.app.export.ExportService
+import com.jewelreels.core.*
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.FixMethodOrder
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.MethodSorters
+import java.io.File
+import kotlin.math.abs
+
+object TestData {
+    val ins get() = InstrumentationRegistry.getInstrumentation()
+    val c: Context get() = ins.targetContext
+    val evidence get() = File(c.getExternalFilesDir(null), "evidence").apply { mkdirs() }
+
+    /** Puts a real entry in the phone's gallery, as if it had been shot there. */
+    fun gallery(name: String, mime: String, write: (java.io.OutputStream) -> Unit): Uri {
+        val v = mime.startsWith("video"); val au = mime.startsWith("audio")
+        val base = if (v) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else if (au) MediaStore.Audio.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        val u = c.contentResolver.insert(base, ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, name); put(MediaStore.MediaColumns.MIME_TYPE, mime) })!!
+        c.contentResolver.openOutputStream(u)!!.use(write); return u
+    }
+    fun photos() = listOf("ring", "emerald", "bangles", "rose", "pearls").map { n -> gallery("$n-${System.nanoTime()}.jpg", "image/jpeg") { o -> c.assets.open("demo/$n.jpg").use { it.copyTo(o) } } }
+    fun clips() = listOf("clip1", "clip2", "clip3").map { n -> gallery("$n-${System.nanoTime()}.mp4", "video/mp4") { o -> ins.context.assets.open("$n.mp4").use { it.copyTo(o) } } }
+    fun music() = gallery("beat120-${System.nanoTime()}.m4a", "audio/mp4") { o -> ins.context.assets.open("beat120.m4a").use { it.copyTo(o) } }
+    fun logo(): String {
+        val b = Bitmap.createBitmap(600, 420, Bitmap.Config.ARGB_8888); val k = Canvas(b)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFE4BE72.toInt(); style = Paint.Style.STROKE; strokeWidth = 12f }
+        val path = android.graphics.Path().apply { moveTo(200f, 60f); lineTo(400f, 60f); lineTo(470f, 140f); lineTo(300f, 330f); lineTo(130f, 140f); close(); moveTo(130f, 140f); lineTo(470f, 140f) }
+        k.drawPath(path, p); p.style = Paint.Style.FILL; p.textSize = 60f; p.textAlign = Paint.Align.CENTER; k.drawText("MY STORE", 300f, 405f, p)
+        return File(c.filesDir, "logo-test.png").also { f -> f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }.path
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+class EngineTest {
+    private val c get() = TestData.c
+    private lateinit var templates: List<Template>
+    private val product = ProductInfo(name = "خاتم سوليتير", tagline = "تفاصيل صغيرة تصنع حضوراً استثنائياً", collection = "مجموعة الشتاء", price = "١٢٥٠", currency = "ريال")
+
+    @Before fun load() { templates = c.assets.list("templates")!!.sorted().map { n -> TemplateIO.parse(c.assets.open("templates/$n").bufferedReader().readText()) } }
+    private fun t(id: String) = templates.first { it.id == id }
+    private fun brand() = BrandKit(name = "متجري", whatsapp = "777 000 000", slogan = "بريق يرافق أجمل لحظاتك", logoPath = TestData.logo())
+    private fun demo(id: String = "mens_edge") = Stills.demoProject(t(id), brand())
+    private fun save(b: Bitmap, name: String) = File(TestData.evidence, name).outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+
+    /** Section 25: 5 photos + 3 clips, template, 15 s, reorder, new motion, logo, Arabic text, audio, save, reopen, 1080x1920 MP4, another version. */
+    @Test fun a_acceptance_full_reel() = runBlocking {
+        val uris = TestData.photos() + TestData.clips()
+        val media = uris.map { Analyzer.analyze(c, it).media }
+        assertEquals(5, media.count { it.kind == MediaKind.IMAGE }); assertEquals(3, media.count { it.kind == MediaKind.VIDEO })
+        assertTrue("rotated clip is portrait", media.last().let { it.height > it.width })
+        val music = TestData.music()
+        var p = TemplateEngine.build(t("gulf_glamour"), media, brand(), product, "accept", durationMs = 15000)
+        assertEquals("all 8 files are used", 8, p.scenes.mapNotNull { it.media?.uri }.toSet().size)
+        p = p.copy(music = MusicTrack(music.toString(), "beat"))
+        val beats = Audio.beats(c, music.toString(), 0, 15000)
+        assertEquals(120f, beats.bpm, 2f)
+        p = Timeline.snapToBeats(p, beats.beatsMs)
+        val first = p.scenes[1].id
+        p = Timeline.replaceScenes(p, p.scenes.toMutableList().apply { add(3, removeAt(1)) }); assertEquals(first, p.scenes[3].id)
+        p = p.copy(scenes = p.scenes.mapIndexed { i, s -> if (i == 0) s.copy(motion = Motion(MotionType.MACRO)) else s })
+        assertTrue(p.texts.any { it.text == product.tagline }); assertNotNull(p.logo)
+
+        val db = Room.inMemoryDatabaseBuilder(c, AppDb::class.java).build()
+        val repo = ProjectRepo(db.projects(), c); repo.save(p)
+        val back = repo.load("accept")!!; assertEquals(p, back.copy(updatedAt = p.updatedAt)); db.close()
+
+        val marks = back.scenes.indices.map { back.startOf(it) + back.scenes[it].durationMs * .6f }
+        val frames = Stills.frames(c, back, marks, 270)
+        val out = File(c.cacheDir, "accept.mp4"); var last = 0f; var steps = 0
+        val fps = 24
+        val t0 = System.nanoTime()
+        Exporter.export(c, back, ExportOptions(1080, fps), out, { false }) { assertTrue(it >= last); last = it; steps++ }
+        println("EXPORT_SECONDS ${(System.nanoTime() - t0) / 1e9}")
+        assertEquals(1f, last, .001f); assertEquals(15 * fps, steps)
+        val r = MediaMetadataRetriever().apply { setDataSource(out.path) }
+        assertEquals("1080", r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)); assertEquals("1920", r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT))
+        val x = MediaExtractor().apply { setDataSource(out.path) }
+        assertEquals(setOf("video/avc", "audio/mp4a-latm"), (0 until x.trackCount).map { x.getTrackFormat(it).getString(MediaFormat.KEY_MIME) }.toSet()); x.release()
+        // Preview frame and exported frame are the same picture.
+        marks.forEachIndexed { i, ms ->
+            val e = r.getScaledFrameAtTime((ms * 1000).toLong(), MediaMetadataRetriever.OPTION_CLOSEST, 270, 480)!!
+            assertTrue("frame $i differs by ${diff(frames[i], e)}", diff(frames[i], e) < 16)
+        }
+        r.release()
+        out.copyTo(File(TestData.evidence, "acceptance.mp4"), true)
+        val uri = ExportService.save(c, out, "JewelReel_test_${System.nanoTime()}.mp4")
+        MediaMetadataRetriever().apply { setDataSource(c, uri); assertNotNull(getFrameAtTime(3_000_000)); release() }
+        out.delete()
+
+        val v = Variator.vary(back, 77, "other")
+        assertEquals(back.durationMs, v.durationMs); assertNotEquals(back.scenes.map { it.motion.type }, v.scenes.map { it.motion.type })
+    }
+
+    private fun diff(a: Bitmap, b: Bitmap): Double {
+        val x = Bitmap.createScaledBitmap(a, 54, 96, true); val y = Bitmap.createScaledBitmap(b, 54, 96, true); var s = 0.0
+        for (j in 0 until 96) for (i in 0 until 54) { val p = x.getPixel(i, j); val q = y.getPixel(i, j); s += abs(Color.red(p) - Color.red(q)) + abs(Color.green(p) - Color.green(q)) + abs(Color.blue(p) - Color.blue(q)) }
+        return s / (54 * 96 * 3)
+    }
+
+    @Test fun b_every_template_renders() = runBlocking {
+        val w = 108; val h = 192; val cols = 8
+        val sheet = Bitmap.createBitmap(w * cols * 2, h * ((templates.size + 1) / 2), Bitmap.Config.ARGB_8888); val k = Canvas(sheet)
+        templates.forEachIndexed { n, tp ->
+            val p = Stills.demoProject(tp, brand())
+            val f = Stills.frames(c, p, List(cols) { p.durationMs * (it + .55f) / cols }, w)
+            assertTrue("${tp.id} is not blank", f.any { b -> (0 until 40).map { b.getPixel(it * 2 + 10, it * 4 + 10) }.toSet().size > 8 })
+            f.forEachIndexed { i, b -> k.drawBitmap(b, ((n % 2) * cols + i) * w.toFloat(), (n / 2) * h.toFloat(), null) }
+        }
+        save(sheet, "templates.jpg")
+    }
+
+    @Test fun c_arabic_text_is_shaped_and_rtl() {
+        val sheet = Bitmap.createBitmap(1080, 1500, Bitmap.Config.ARGB_8888); val k = Canvas(sheet); k.drawColor(0xFF14110E.toInt()); var y = 10f
+        FontKey.entries.forEachIndexed { i, f ->
+            val im = Overlays.text(c, TextLayer("t", "لأنكِ تستحقين الأجمل ١٢٥٠ Gold", 0, 1, TextStyle.entries[i % 5], f, .062f), 1080, 1920, "#D9B777")
+            assertTrue(im.rtl); assertEquals(5, im.words.size)
+            if (f != FontKey.CINZEL) assertTrue("first word is on the right", im.words[0].centerX() > im.words[1].centerX())
+            // Joined letters are narrower than the same letters drawn apart.
+            val pt = Paint().apply { typeface = Overlays.face(c, f, "ت"); textSize = 100f }
+            assertTrue(pt.measureText("تستحقين") < "تستحقين".sumOf { pt.measureText(it.toString()).toDouble() } * .92)
+            k.drawBitmap(im.bitmap, 540f - im.bitmap.width / 2f, y, null); y += im.bitmap.height
+        }
+        save(sheet, "arabic.jpg")
+    }
+
+    @Test fun d_no_space_is_reported_before_work() {
+        val out = File(c.cacheDir, "x.mp4")
+        try { Exporter.export(c, demo(), ExportOptions(720), out, { false }, { 1_000_000 }) {}; fail() } catch (e: NoSpaceException) { assertTrue(e.needMb > 40) }
+        assertFalse(out.exists())
+    }
+
+    @Test fun e_cancel_removes_the_partial_file() {
+        val out = File(c.cacheDir, "y.mp4"); var n = 0
+        try { Exporter.export(c, Timeline.withDuration(demo(), 3000), ExportOptions(270, 24), out, { n > 5 }) { n++ }; fail() } catch (e: ExportCancelled) { }
+        assertTrue(n > 5); assertFalse(out.exists())
+    }
+
+    @Test fun f_deleted_photo_is_named_and_preview_survives() = runBlocking {
+        val u = TestData.photos().first(); val m = Analyzer.analyze(c, u).media
+        val p = TemplateEngine.build(t("clean_white"), listOf(m), BrandKit(), product, "gone", durationMs = 4000)
+        c.contentResolver.delete(u, null, null)
+        val out = File(c.cacheDir, "z.mp4")
+        try { Exporter.export(c, p, ExportOptions(270, 24), out, { false }) {}; fail() } catch (e: MissingMediaException) { assertEquals(m.name, e.media?.name) }
+        assertFalse(out.exists()); assertEquals(1, Stills.frames(c, p, listOf(1000f), 120).size)
+    }
+
+    @Test fun g_very_large_photo() = runBlocking {
+        val b = Bitmap.createBitmap(9000, 7000, Bitmap.Config.RGB_565); Canvas(b).apply { drawColor(0xFF402010.toInt()); drawCircle(6000f, 2500f, 900f, Paint().apply { color = 0xFFFFD070.toInt() }) }
+        val u = TestData.gallery("huge-${System.nanoTime()}.jpg", "image/jpeg") { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }; b.recycle()
+        val r = Analyzer.analyze(c, u); assertEquals(9000, r.media.width); assertEquals(6000f / 9000, r.media.focus.x, .12f)
+        val p = TemplateEngine.build(t("hook_two_seconds"), listOf(r.media), BrandKit(), product, "huge", durationMs = 3000)
+        val out = File(c.cacheDir, "h.mp4"); Exporter.export(c, p, ExportOptions(270, 24), out, { false }) {}; assertTrue(out.length() > 10_000); out.delete(); Unit
+    }
+
+    @Test fun h_other_sizes_rates_and_silence() {
+        for ((w, h) in listOf(1080 to 1080, 1920 to 1080, 1080 to 1350)) {
+            val p = Timeline.withDuration(demo("beat_flash"), 2500).copy(width = w, height = h); val out = File(c.cacheDir, "s.mp4")
+            Exporter.export(c, p, ExportOptions(360, 30), out, { false }) {}; val x = MediaExtractor().apply { setDataSource(out.path) }; assertEquals(1, x.trackCount); x.release(); out.delete()
+        }
+    }
+}
