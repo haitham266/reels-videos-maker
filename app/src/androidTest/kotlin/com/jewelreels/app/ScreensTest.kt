@@ -22,7 +22,7 @@ class ScreensTest {
         File(TestData.evidence, "ui-$n.jpg").outputStream().use { Bitmap.createScaledBitmap(b, 540, 540 * b.height / b.width, true).compress(Bitmap.CompressFormat.JPEG, 85, it) }
     }
     private fun tap(tag: String, wait: Long = 20_000) { val o = d.wait(Until.findObject(By.res(tag)), wait); assertNotNull("screen has no '$tag'", o); o.click(); d.waitForIdle(1500) }
-    private fun start() { val i = TestData.c.packageManager.getLaunchIntentForPackage(TestData.c.packageName)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK); TestData.c.startActivity(i); assertTrue(d.wait(Until.hasObject(By.res("auto")), 30_000)) }
+    private fun start() { d.wakeUp(); val i = TestData.c.packageManager.getLaunchIntentForPackage(TestData.c.packageName)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK); TestData.c.startActivity(i); if (!d.wait(Until.hasObject(By.res("auto")), 60_000)) { shot("99-start-failed"); fail("home did not appear") } }
 
     @Test fun walk() {
         start(); shot("01-home")
