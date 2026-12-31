@@ -137,7 +137,7 @@ class CoreTest {
     @Test fun `packs round trip and damage is rejected`() {
         val s = TemplateIO.exportPack("x", templates.take(2))
         assertEquals(templates.take(2), TemplateIO.importPack(s))
-        assertTrue(runCatching { TemplateIO.importPack(s.replaceFirst("15000", "15001")) }.isFailure)
+        assertTrue(runCatching { TemplateIO.importPack(s.replaceFirst("ROYAL_GOLD", "ROSE_GOLD")) }.isFailure)
         val p = make(templates[2]); assertEquals(p, AppJson.decodeFromString<Project>(AppJson.encodeToString(p)))
         assertEquals(emptyList<String>(), TemplateIO.problems(TemplateEngine.fromProject(p, "my_one", "x")))
     }

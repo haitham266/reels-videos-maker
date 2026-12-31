@@ -8,4 +8,4 @@ dependencies {
     api(libs.serialization.json)
     testImplementation(libs.junit)
 }
-tasks.test { systemProperty("templatesDir", rootDir.resolve("app/src/main/assets/templates").path) }
+tasks.test { systemProperty("templatesDir", rootDir.resolve("app/src/main/assets/templates").path); testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL; events("failed") } }

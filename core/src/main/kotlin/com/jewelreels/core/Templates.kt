@@ -154,7 +154,8 @@ object TemplateEngine {
     /** Repeats or trims the repeatable scenes so the number of slots follows the number of items. */
     fun expand(t: Template, count: Int): List<TemplateScene> {
         val rep = t.scenes.withIndex().filter { it.value.repeat }
-        val fixed = t.scenes.count { !it.repeat && (it.slot == Slot.MEDIA || it.slot == Slot.HERO) }
+        // HERO brings a new item only when it opens the reel; later it returns to one already shown.
+        val fixed = t.scenes.count { !it.repeat && it.slot == Slot.MEDIA } + if (t.scenes.first { it.slot == Slot.MEDIA || it.slot == Slot.HERO }.slot == Slot.HERO) 1 else 0
         if (rep.isEmpty()) return t.scenes
         val repMedia = rep.count { it.value.slot == Slot.MEDIA || it.value.slot == Slot.HERO }
         if (repMedia == 0) return t.scenes
