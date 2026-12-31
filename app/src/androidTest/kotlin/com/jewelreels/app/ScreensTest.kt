@@ -15,7 +15,12 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class ScreensTest {
     private val d = UiDevice.getInstance(TestData.ins)
-    private fun shot(n: String) { Thread.sleep(900); TestData.ins.uiAutomation.takeScreenshot()?.let { b -> val s = Bitmap.createScaledBitmap(b, 360, 360 * b.height / b.width, true); File(TestData.evidence, "ui-$n.jpg").outputStream().use { s.compress(Bitmap.CompressFormat.JPEG, 88, it) } } }
+    private fun shot(n: String) {
+        Thread.sleep(2500)
+        val png = android.os.ParcelFileDescriptor.AutoCloseInputStream(TestData.ins.uiAutomation.executeShellCommand("screencap -p")).use { it.readBytes() }
+        val b = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size) ?: return
+        File(TestData.evidence, "ui-$n.jpg").outputStream().use { Bitmap.createScaledBitmap(b, 540, 540 * b.height / b.width, true).compress(Bitmap.CompressFormat.JPEG, 85, it) }
+    }
     private fun tap(tag: String, wait: Long = 20_000) { val o = d.wait(Until.findObject(By.res(tag)), wait); assertNotNull("screen has no '$tag'", o); o.click(); d.waitForIdle(1500) }
     private fun start() { val i = TestData.c.packageManager.getLaunchIntentForPackage(TestData.c.packageName)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK); TestData.c.startActivity(i); assertTrue(d.wait(Until.hasObject(By.res("auto")), 30_000)) }
 

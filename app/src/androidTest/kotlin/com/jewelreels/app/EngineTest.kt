@@ -67,7 +67,7 @@ class EngineTest {
     private fun save(b: Bitmap, name: String) = File(TestData.evidence, name).outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 88, it) }
 
     /** Section 25: 5 photos + 3 clips, template, 15 s, reorder, new motion, logo, Arabic text, audio, save, reopen, 1080x1920 MP4, another version. */
-    @Test fun a_acceptance_full_reel() = runBlocking {
+    @Test fun a_acceptance_full_reel(): Unit = runBlocking {
         val uris = TestData.photos() + TestData.clips()
         val media = uris.map { Analyzer.analyze(c, it).media }
         assertEquals(5, media.count { it.kind == MediaKind.IMAGE }); assertEquals(3, media.count { it.kind == MediaKind.VIDEO })
@@ -121,7 +121,7 @@ class EngineTest {
         return s / (54 * 96 * 3)
     }
 
-    @Test fun b_every_template_renders() = runBlocking {
+    @Test fun b_every_template_renders(): Unit = runBlocking {
         val w = 108; val h = 192; val cols = 8
         val sheet = Bitmap.createBitmap(w * cols * 2, h * ((templates.size + 1) / 2), Bitmap.Config.ARGB_8888); val k = Canvas(sheet)
         templates.forEachIndexed { n, tp ->
@@ -159,7 +159,7 @@ class EngineTest {
         assertTrue(n > 5); assertFalse(out.exists())
     }
 
-    @Test fun f_deleted_photo_is_named_and_preview_survives() = runBlocking {
+    @Test fun f_deleted_photo_is_named_and_preview_survives(): Unit = runBlocking {
         val u = TestData.photos().first(); val m = Analyzer.analyze(c, u).media
         val p = TemplateEngine.build(t("clean_white"), listOf(m), BrandKit(), product, "gone", durationMs = 4000)
         c.contentResolver.delete(u, null, null)
@@ -168,7 +168,7 @@ class EngineTest {
         assertFalse(out.exists()); assertEquals(1, Stills.frames(c, p, listOf(1000f), 120).size)
     }
 
-    @Test fun g_very_large_photo() = runBlocking {
+    @Test fun g_very_large_photo(): Unit = runBlocking {
         val b = Bitmap.createBitmap(9000, 7000, Bitmap.Config.RGB_565); Canvas(b).apply { drawColor(0xFF402010.toInt()); drawCircle(6000f, 2500f, 900f, Paint().apply { color = 0xFFFFD070.toInt() }) }
         val u = TestData.gallery("huge-${System.nanoTime()}.jpg", "image/jpeg") { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }; b.recycle()
         val r = Analyzer.analyze(c, u); assertEquals(9000, r.media.width); assertEquals(6000f / 9000, r.media.focus.x, .12f)

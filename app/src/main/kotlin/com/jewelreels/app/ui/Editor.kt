@@ -129,10 +129,10 @@ private fun FrameDialog(e: EditorModel, p: Project, close: () -> Unit) {
 }
 
 @Composable
-private fun Act(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String = "", enabled: Boolean = true, onClick: () -> Unit) =
-    Column(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled, onClick = onClick).testTag(tag).padding(horizontal = 10.dp, vertical = 8.dp).widthIn(min = 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+private fun RowScope.Act(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String = "", enabled: Boolean = true, onClick: () -> Unit) =
+    Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable(enabled, onClick = onClick).testTag(tag).padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         val c = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline
-        Icon(icon, null, tint = c); Text(label, style = MaterialTheme.typography.labelSmall, color = c)
+        Icon(icon, null, tint = c); Text(label, style = MaterialTheme.typography.labelSmall, color = c, maxLines = 1)
     }
 
 @Composable
@@ -141,7 +141,7 @@ private fun ScenePanel(e: EditorModel, p: Project, s: Scene, i: Int, lost: Boole
     var point by remember { mutableStateOf(false) }
     val replace = { swap.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
     if (lost) Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.error.copy(.16f)).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) { Text(tr("لم يعد هذا الملف متاحاً في المعرض", "This file is no longer in the gallery"), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall); TextButton(replace) { Text(tr("اختر بديلاً", "Choose another")) } }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), Arrangement.SpaceBetween) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
         val rtl = Lang.ar
         Act(if (rtl) Icons.Rounded.KeyboardArrowRight else Icons.Rounded.KeyboardArrowLeft, tr("قدّم", "Earlier"), "earlier", i > 0 && !s.isEnd) { e.move(-1) }
         Act(if (rtl) Icons.Rounded.KeyboardArrowLeft else Icons.Rounded.KeyboardArrowRight, tr("أخّر", "Later"), "later", !s.isEnd && p.scenes.getOrNull(i + 1)?.isEnd == false) { e.move(1) }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.fadeIn
@@ -11,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -34,6 +36,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val s by m.settings.collectAsState()
             val set = s ?: return@setContent
+            LaunchedEffect(set.dark) {
+                val bars = if (set.dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, 0x66000000)
+                enableEdgeToEdge(bars, bars)
+            }
             JewelTheme(set.dark, set.accent) {
                 Surface(Modifier.semantics { testTagsAsResourceId = true }, color = MaterialTheme.colorScheme.background) {
                     val nav = rememberNavController()
