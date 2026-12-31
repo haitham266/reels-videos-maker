@@ -1,0 +1,6 @@
+metal wanted inFile
+yellow gold #C8962E #C4942B
+dark gold #825F1E #805F1E
+rose gold #B97A62 #B67960
+white gold #A8ACB0 #A6AAAE
+emerald #0F7A48 #0E7946

@@ -1,0 +1,50 @@
+12-31 12:59:00.979  1107  1107 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 12:59:03.749  4680  4680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 12:59:03.754  4680  4680 I AndroidRuntime: Using default boot image
+12-31 12:59:03.754  4680  4680 I AndroidRuntime: Leaving lock profiling enabled
+12-31 12:59:04.048  4680  4680 D AndroidRuntime: Calling main entry com.android.commands.svc.Svc
+12-31 12:59:04.050  4680  4680 D AndroidRuntime: Shutting down VM
+12-31 12:59:04.060  4680  4697 I AndroidRuntime: NOTE: attach of thread 'binder:4680_1' failed
+12-31 12:59:05.033  4731  4731 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 12:59:05.037  4731  4731 I AndroidRuntime: Using default boot image
+12-31 12:59:05.037  4731  4731 I AndroidRuntime: Leaving lock profiling enabled
+12-31 12:59:05.139  4731  4731 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-31 12:59:05.585  4753  4776 I TestRunner: run started: 2 tests
+12-31 12:59:05.585  4753  4776 I TestRunner: started: walk(com.jewelreels.app.ScreensTest)
+12-31 13:01:10.006  4753  4776 I TestRunner: finished: walk(com.jewelreels.app.ScreensTest)
+12-31 13:01:10.373  4753  4776 I TestRunner: started: edit_and_export(com.jewelreels.app.ScreensTest)
+12-31 13:02:04.406  4753  4776 I TestRunner: finished: edit_and_export(com.jewelreels.app.ScreensTest)
+12-31 13:02:04.883  4753  4776 I TestRunner: run finished: 2 tests, 0 failed, 0 ignored
+12-31 13:02:04.986  4731  4731 I AndroidRuntime: VM exiting with result code 0.
+12-31 13:02:05.301  5324  5324 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 13:02:05.309  5324  5324 I AndroidRuntime: Using default boot image
+12-31 13:02:05.310  5324  5324 I AndroidRuntime: Leaving lock profiling enabled
+12-31 13:02:05.411  5324  5324 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-31 13:02:05.807  5343  5364 I TestRunner: run started: 12 tests
+12-31 13:02:05.808  5343  5364 I TestRunner: started: a_acceptance_full_reel(com.jewelreels.app.EngineTest)
+12-31 13:12:33.739  5343  5364 I System.out: EXPORT_SECONDS 608.975462214
+12-31 13:12:35.912  5343  5364 I TestRunner: finished: a_acceptance_full_reel(com.jewelreels.app.EngineTest)
+12-31 13:12:35.914  5343  5364 I TestRunner: started: b_every_template_renders(com.jewelreels.app.EngineTest)
+12-31 13:25:05.459  5343  5364 I TestRunner: finished: b_every_template_renders(com.jewelreels.app.EngineTest)
+12-31 13:25:05.461  5343  5364 I TestRunner: started: c_arabic_text_is_shaped_and_rtl(com.jewelreels.app.EngineTest)
+12-31 13:25:05.580  5343  5364 I TestRunner: finished: c_arabic_text_is_shaped_and_rtl(com.jewelreels.app.EngineTest)
+12-31 13:25:05.581  5343  5364 I TestRunner: started: d_no_space_is_reported_before_work(com.jewelreels.app.EngineTest)
+12-31 13:25:05.691  5343  5364 I TestRunner: finished: d_no_space_is_reported_before_work(com.jewelreels.app.EngineTest)
+12-31 13:25:05.692  5343  5364 I TestRunner: started: e_cancel_removes_the_partial_file(com.jewelreels.app.EngineTest)
+12-31 13:25:20.022  5343  5364 I TestRunner: finished: e_cancel_removes_the_partial_file(com.jewelreels.app.EngineTest)
+12-31 13:25:20.025  5343  5364 I TestRunner: started: f_deleted_photo_is_named_and_preview_survives(com.jewelreels.app.EngineTest)
+12-31 13:25:32.328  5343  5364 I TestRunner: finished: f_deleted_photo_is_named_and_preview_survives(com.jewelreels.app.EngineTest)
+12-31 13:25:32.330  5343  5364 I TestRunner: started: g_very_large_photo(com.jewelreels.app.EngineTest)
+12-31 13:26:05.308  5343  5364 I TestRunner: finished: g_very_large_photo(com.jewelreels.app.EngineTest)
+12-31 13:26:05.312  5343  5364 I TestRunner: started: h_other_sizes_rates_and_silence(com.jewelreels.app.EngineTest)
+12-31 13:27:58.405  5343  5364 I TestRunner: finished: h_other_sizes_rates_and_silence(com.jewelreels.app.EngineTest)
+12-31 13:27:58.406  5343  5364 I TestRunner: started: i0_file_keeps_exact_metal_colours(com.jewelreels.app.EngineTest)
+12-31 13:29:03.965  5343  5364 I TestRunner: finished: i0_file_keeps_exact_metal_colours(com.jewelreels.app.EngineTest)
+12-31 13:29:03.966  5343  5364 I TestRunner: started: i_gold_colour_and_shape_stay_true(com.jewelreels.app.EngineTest)
+12-31 13:35:00.816  5343  5364 I TestRunner: finished: i_gold_colour_and_shape_stay_true(com.jewelreels.app.EngineTest)
+12-31 13:35:00.817  5343  5364 I TestRunner: started: j_no_internet(com.jewelreels.app.EngineTest)
+12-31 13:35:00.890  5343  5364 I TestRunner: finished: j_no_internet(com.jewelreels.app.EngineTest)
+12-31 13:35:00.893  5343  5364 I TestRunner: started: k_sample_one_photo_one_clip(com.jewelreels.app.EngineTest)
+12-31 13:42:45.104  5343  5364 I TestRunner: finished: k_sample_one_photo_one_clip(com.jewelreels.app.EngineTest)
+12-31 13:42:45.106  5343  5364 I TestRunner: run finished: 12 tests, 0 failed, 0 ignored
+12-31 13:42:45.109  5324  5324 I AndroidRuntime: VM exiting with result code 0.
